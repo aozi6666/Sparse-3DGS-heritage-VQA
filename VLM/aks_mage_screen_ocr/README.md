@@ -7,3 +7,5 @@
 使用 VLMEvalKit/vlmeval_env，bash run.sh --cpu 准备，bash run.sh 续跑准备并运行问答。CPU 独立依赖位于 runtime/；模型已随 rapidocr_onnxruntime 的 wheel 提供。wheels.sha256 固定 CPU 依赖发行包；离线重建时校验这些 wheel，再用 pip install --no-deps --target runtime 安装。仓外 PaddleOCR 源码只用作参考。
 
 results/active 指向当前协议；签名目录内的 checkpoint.sqlite 按题提交输入和预测，input_summary.json 为输入覆盖，predictions.json、summary.json 分别保存配对答案和改对／改错误差。跨题共享的 frames-*.sqlite 保存每帧原文、框和分数。无需存储截图、模型副本或视频副本。确认进展时可从源视频对应帧号重现。验证结果只能用于该 OCR 子集，不能外推为全量 714 题收益。
+
+完整实验说明与验证结果见 [OCR 证据块归档](grounded_blocks/OCR_ARCHIVE.md)。

@@ -1,0 +1,35 @@
+{
+  "heldout_videos": {
+    "n": 609,
+    "videos": 203,
+    "baseline_correct": 456,
+    "baseline_accuracy": 0.7487684729064039,
+    "accuracy": 0.7504105090311987,
+    "unparsed": 0,
+    "correct": 457,
+    "gains": 10,
+    "losses": 9
+  },
+  "overall": {
+    "n": 714,
+    "videos": 238,
+    "baseline_correct": 536,
+    "baseline_accuracy": 0.7507002801120448,
+    "accuracy": 0.7549019607843137,
+    "unparsed": 0,
+    "correct": 539,
+    "gains": 13,
+    "losses": 10
+  },
+  "development_questions": {
+    "n": 39,
+    "videos": 35,
+    "baseline_correct": 30,
+    "baseline_accuracy": 0.7692307692307693,
+    "accuracy": 0.7948717948717948,
+    "unparsed": 0,
+    "correct": 31,
+    "gains": 2,
+    "losses": 1
+  }
+}

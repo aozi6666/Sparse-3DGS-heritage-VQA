@@ -1,0 +1,13 @@
+{
+  "population": "714 previously evaluated questions; retrospective only",
+  "prior": "2ad5ff465310334ad56a4209201f8841e6147d3aaa09ef9e9182c9a9751ac129",
+  "files": {
+    "run.py": "1b17042c74ae4eb09b0ee3998b4cb8f5bb63dcb392432610caa7a402b90b55ca",
+    "blocks.py": "05a1c0f80798b7e9d3f3828e366c856327ea71e1206be648acf5b8129a68dc8e",
+    "full.py": "b4a96b28c3ad73fd056e04b143b860db2ba5fe0207d233bae5f8802846aca276",
+    "predictions.json": "3f134367dec8456431ad4fae616c33c13dbfca0630f805b086bec889977f22dd",
+    "checkpoint.sqlite": "3e79edeb3145b527c4aa35e4dcaabb41bb34b59e0cd54e54b0cac8b6f8e0614f",
+    "frames-5819c8256d00c154.sqlite": "25cd88f7715595d4fa9a6389de6a1cf5d434b02e7c6df3cbd1359a7635a74152"
+  },
+  "source_boxes": "original resolution full-frame detections, original pixel coordinates, zero-based slot"
+}
