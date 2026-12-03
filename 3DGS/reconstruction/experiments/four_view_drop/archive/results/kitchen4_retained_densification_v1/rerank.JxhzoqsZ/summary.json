@@ -1,0 +1,29 @@
+{
+  "mode": "rerank",
+  "training_seconds": 193,
+  "final_points": 119793,
+  "windows": 54,
+  "sh2_psnr": 18.225507926940917,
+  "sh2_ssim": 0.877560315813337,
+  "sh2_lpips_standard": 0.11646711198346955,
+  "mask_iou": 0.7909375795296261,
+  "projected": 164197408,
+  "retained": 151053675,
+  "dropped_nonzero": 0,
+  "original_candidates": 172218,
+  "retained_candidates": 194051,
+  "equal_budget_swaps": 5454,
+  "retained_only_single": 0,
+  "clones": 161218,
+  "splits": 7021,
+  "unmatched_windows": 0,
+  "delta_vs_A": {
+    "sh2_psnr": -0.3202770505632673,
+    "sh2_ssim": -0.0010800923619951521,
+    "sh2_lpips_standard": 0.002204345485993794,
+    "mask_iou": -0.0029772162437438966,
+    "sh2_fg_mse": 0.007772799155541829,
+    "sh2_bg_mse": 0.0003337669834893729
+  },
+  "better_psnr_views": 2
+}

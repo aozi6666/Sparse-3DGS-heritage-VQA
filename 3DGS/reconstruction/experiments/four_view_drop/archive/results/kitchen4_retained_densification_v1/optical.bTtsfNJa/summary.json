@@ -1,0 +1,28 @@
+{
+  "mode": "optical",
+  "training_seconds": 198,
+  "final_points": 124960,
+  "windows": 54,
+  "sh2_psnr": 17.78575071607317,
+  "sh2_ssim": 0.8759496535573686,
+  "sh2_lpips_standard": 0.12097627552492278,
+  "mask_iou": 0.7509206695216043,
+  "projected": 165735155,
+  "retained": 152435027,
+  "dropped_nonzero": 0,
+  "original_candidates": 177550,
+  "retained_candidates": 200254,
+  "equal_budget_swaps": 5837,
+  "retained_only_single": 0,
+  "clones": 171234,
+  "splits": 6316,
+  "delta_vs_A": {
+    "sh2_psnr": -0.7600342614310128,
+    "sh2_ssim": -0.0026907546179635185,
+    "sh2_lpips_standard": 0.006713509027447019,
+    "mask_iou": -0.04299412625176566,
+    "sh2_fg_mse": 0.0283853183899607,
+    "sh2_bg_mse": 0.0007176831081908728
+  },
+  "better_psnr_views": 5
+}

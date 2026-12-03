@@ -1,0 +1,40 @@
+{
+  "A": {
+    "sh2_psnr": 18.26905607495989,
+    "sh2_ssim": 0.8760464378765651,
+    "sh2_lpips_standard": 0.11657728935991014,
+    "mask_iou": 0.7939241068703787,
+    "repeated_drop": 15038380,
+    "total_drops": 77485587,
+    "projected_multi": 50246461,
+    "projected_missed": 765353,
+    "contributing_multi": 1644130,
+    "contributing_missed": 22174,
+    "contribution_probe_cycles": 40,
+    "projected_miss_rate": 0.015231978228277609,
+    "contributing_miss_rate": 0.01348676807795004
+  },
+  "F": {
+    "sh2_psnr": 18.277076639447895,
+    "sh2_ssim": 0.8759235348020281,
+    "sh2_lpips_standard": 0.11676252846206937,
+    "mask_iou": 0.7930395730904171,
+    "repeated_drop": 0,
+    "total_drops": 77485223,
+    "projected_multi": 50214015,
+    "projected_missed": 0,
+    "contributing_multi": 1640655,
+    "contributing_missed": 0,
+    "contribution_probe_cycles": 40,
+    "projected_miss_rate": 0.0,
+    "contributing_miss_rate": 0.0
+  },
+  "F_minus_A": {
+    "sh2_psnr": 0.008020564488003146,
+    "sh2_ssim": -0.00012290307453699523,
+    "sh2_lpips_standard": 0.00018523910215922923,
+    "mask_iou": -0.0008845337799616715
+  },
+  "F_higher_psnr_views": 19,
+  "schedule_sha256": "2572b4e6af48c1ae1a9b6eaf201112a83cd6302ca72ac290c2ac992151df7f83"
+}

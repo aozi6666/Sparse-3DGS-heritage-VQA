@@ -90,7 +90,7 @@ def load_existing_depth_maps(data_dir, selected_ids, target_size):
         print(f"警告: zoe_depth目录不存在: {zoe_depth_dir}")
         return [torch.zeros(1, target_size[0], target_size[1]) for _ in selected_ids]
     
-    depth_files = [f for f in os.listdir(zoe_depth_dir) if f.endswith('.png')]
+    depth_files = [f for f in os.listdir(zoe_depth_dir) if f.endswith('.png') and not f.startswith('.')]
     depth_files.sort()
     
     for idx in selected_ids:
@@ -652,6 +652,7 @@ def main():
                         help='完整 VGGT model.pt，或 depth_head-only 微调文件（需配合 --base_model_path）')
     parser.add_argument('--base_model_path', type=str, default=None,
                         help='当 model_path 为 depth_head-only 时的完整 base 权重；默认旁路 model.pt 或 ckpt 内 hint')
+    parser.add_argument('--selected_only', action='store_true', help='Load only selected COLMAP binary cameras for initialization')
     parser.add_argument('--sparse_id', type=int, default=4, help='稀疏视角ID')
     parser.add_argument('--reso', type=int, default=1, help='图像分辨率')
     parser.add_argument('--output_dir', type=str, default=None, help='输出目录')
@@ -720,16 +721,27 @@ def main():
     extra_opts.white_background = False
     
     # 加载场景信息
-    scene_info = sceneLoadTypeCallbacks["Colmap"](args.data_dir, 'images', False, extra_opts=extra_opts)
-    camlist = cameraList_from_camInfos(scene_info.train_cameras, 1.0, extra_opts)
-    
-    # 根据selected_ids筛选相机
-    selected_cameras = []
-    for idx in selected_ids:
-        if idx < len(camlist):
-            selected_cameras.append(camlist[idx])
-        else:
-            print(f"警告: 视角索引 {idx} 超出范围")
+    if args.selected_only:
+        from scene.colmap_loader import read_extrinsics_binary, read_intrinsics_binary
+        from scene.dataset_readers import readColmapCameras
+        sparse = os.path.join(args.data_dir, 'sparse', '0')
+        extr = read_extrinsics_binary(os.path.join(sparse, 'images.bin'))
+        intr = read_intrinsics_binary(os.path.join(sparse, 'cameras.bin'))
+        ordered = sorted(extr.values(), key=lambda e: os.path.basename(e.name).split('.')[0])
+        chosen = [ordered[i] for i in selected_ids]
+        infos = readColmapCameras({e.id:e for e in chosen}, intr, os.path.join(args.data_dir,'images'), extra_opts)
+        selected_cameras = cameraList_from_camInfos(infos, 1.0, extra_opts)
+    else:
+        scene_info = sceneLoadTypeCallbacks["Colmap"](args.data_dir, 'images', False, extra_opts=extra_opts)
+        camlist = cameraList_from_camInfos(scene_info.train_cameras, 1.0, extra_opts)
+
+        # 根据selected_ids筛选相机
+        selected_cameras = []
+        for idx in selected_ids:
+            if idx < len(camlist):
+                selected_cameras.append(camlist[idx])
+            else:
+                print(f"警告: 视角索引 {idx} 超出范围")
     
     # 提取相机参数
     Ks = []

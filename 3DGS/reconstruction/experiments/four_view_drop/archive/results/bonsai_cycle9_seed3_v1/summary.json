@@ -1,0 +1,195 @@
+{
+  "scene": "bonsai",
+  "seed": 3,
+  "train_views": 9,
+  "test_views": 37,
+  "fork_step": 6003,
+  "A": {
+    "metrics": {
+      "sh2_psnr": 25.243305154748864,
+      "sh2_ssim": 0.9462106517843298,
+      "sh2_lpips_standard": 0.052157061426220716,
+      "mask_iou": 0.9519447764834842
+    },
+    "eligible_rounds": 444,
+    "probe_rounds": 18,
+    "above_bound": 4516457,
+    "drop_rate": 0.1600136860624116,
+    "projected_guaranteed_group_miss_rate": 8.437771854461935e-08,
+    "protected_samples": 958002,
+    "protected_missed": 28,
+    "protected_miss_rate": 2.9227496393535712e-05,
+    "protected_missed_mass_rate": 2.933176156024615e-06,
+    "by_contributing_views": {
+      "1": {
+        "samples": 140413,
+        "missed": 22231,
+        "miss_rate": 0.1583257960445258,
+        "mass": 333591.1234433118,
+        "missed_mass": 53769.755236572884,
+        "missed_mass_rate": 0.16118461031445927
+      },
+      "2": {
+        "samples": 865,
+        "missed": 21,
+        "miss_rate": 0.024277456647398842,
+        "mass": 10.289237413926116,
+        "missed_mass": 0.02586586038898986,
+        "missed_mass_rate": 0.002513875358146692
+      },
+      "3": {
+        "samples": 1861,
+        "missed": 12,
+        "miss_rate": 0.006448146157979581,
+        "mass": 188.2735095255382,
+        "missed_mass": 0.018597505772277145,
+        "missed_mass_rate": 9.87791953267568e-05
+      },
+      "4": {
+        "samples": 8693,
+        "missed": 10,
+        "miss_rate": 0.0011503508570113886,
+        "mass": 8440.678340281003,
+        "missed_mass": 4.476770773317639,
+        "missed_mass_rate": 0.0005303804496320375
+      },
+      "5": {
+        "samples": 23817,
+        "missed": 2,
+        "miss_rate": 8.397363227946425e-05,
+        "mass": 43559.25428710852,
+        "missed_mass": 8.253390433266759,
+        "missed_mass_rate": 0.00018947501669488802
+      },
+      "6": {
+        "samples": 73968,
+        "missed": 3,
+        "miss_rate": 4.0558079169370536e-05,
+        "mass": 274304.72194422066,
+        "missed_mass": 6.890305054785131,
+        "missed_mass_rate": 2.5119163118840736e-05
+      },
+      "7": {
+        "samples": 178308,
+        "missed": 1,
+        "miss_rate": 5.608273324808758e-06,
+        "mass": 1037424.245125774,
+        "missed_mass": 1.4958370178937912,
+        "missed_mass_rate": 1.4418759007434232e-06
+      },
+      "8": {
+        "samples": 284086,
+        "missed": 0,
+        "miss_rate": 0.0,
+        "mass": 1889432.2687785432,
+        "missed_mass": 0.0,
+        "missed_mass_rate": 0.0
+      },
+      "9": {
+        "samples": 387269,
+        "missed": 0,
+        "miss_rate": 0.0,
+        "mass": 3952116.46282406,
+        "missed_mass": 0.0,
+        "missed_mass_rate": 0.0
+      }
+    }
+  },
+  "F": {
+    "metrics": {
+      "sh2_psnr": 25.22158014452135,
+      "sh2_ssim": 0.9460616917223543,
+      "sh2_lpips_standard": 0.05221980875609694,
+      "mask_iou": 0.9515881022891483
+    },
+    "eligible_rounds": 444,
+    "probe_rounds": 18,
+    "above_bound": 0,
+    "drop_rate": 0.16002250842472263,
+    "projected_guaranteed_group_miss_rate": 0.0,
+    "protected_samples": 958201,
+    "protected_missed": 0,
+    "protected_miss_rate": 0.0,
+    "protected_missed_mass_rate": 0.0,
+    "by_contributing_views": {
+      "1": {
+        "samples": 140342,
+        "missed": 22198,
+        "miss_rate": 0.1581707543002095,
+        "mass": 334501.84386874613,
+        "missed_mass": 53390.35460751303,
+        "missed_mass_rate": 0.159611540522517
+      },
+      "2": {
+        "samples": 796,
+        "missed": 10,
+        "miss_rate": 0.01256281407035176,
+        "mass": 34.75291305144583,
+        "missed_mass": 0.011149156653345926,
+        "missed_mass_rate": 0.0003208121470807779
+      },
+      "3": {
+        "samples": 1667,
+        "missed": 0,
+        "miss_rate": 0.0,
+        "mass": 136.211835332232,
+        "missed_mass": 0.0,
+        "missed_mass_rate": 0.0
+      },
+      "4": {
+        "samples": 8390,
+        "missed": 0,
+        "miss_rate": 0.0,
+        "mass": 7985.050153645137,
+        "missed_mass": 0.0,
+        "missed_mass_rate": 0.0
+      },
+      "5": {
+        "samples": 24641,
+        "missed": 0,
+        "miss_rate": 0.0,
+        "mass": 42920.26792431535,
+        "missed_mass": 0.0,
+        "missed_mass_rate": 0.0
+      },
+      "6": {
+        "samples": 74453,
+        "missed": 0,
+        "miss_rate": 0.0,
+        "mass": 276689.60716197686,
+        "missed_mass": 0.0,
+        "missed_mass_rate": 0.0
+      },
+      "7": {
+        "samples": 179583,
+        "missed": 0,
+        "miss_rate": 0.0,
+        "mass": 1045715.8019297349,
+        "missed_mass": 0.0,
+        "missed_mass_rate": 0.0
+      },
+      "8": {
+        "samples": 283311,
+        "missed": 0,
+        "miss_rate": 0.0,
+        "mass": 1879821.197902345,
+        "missed_mass": 0.0,
+        "missed_mass_rate": 0.0
+      },
+      "9": {
+        "samples": 386156,
+        "missed": 0,
+        "miss_rate": 0.0,
+        "mass": 3951447.259905176,
+        "missed_mass": 0.0,
+        "missed_mass_rate": 0.0
+      }
+    }
+  },
+  "F_minus_A": {
+    "sh2_psnr": -0.021725010227513053,
+    "sh2_ssim": -0.0001489600619755116,
+    "sh2_lpips_standard": 6.274732987622544e-05,
+    "mask_iou": -0.0003566741943359375
+  }
+}

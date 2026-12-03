@@ -49,11 +49,60 @@ def training(args, dataset, opt, pipe, testing_iterations, saving_iterations, ch
     gaussians = GaussianModel(dataset.sh_degree)
     scene = Scene(dataset, gaussians, extra_opts=args)
     gaussians.training_setup(opt)
+    audit = None
+    if getattr(args, "observation_mode", None):
+        import csv
+        from utils.retained_densification import ObservationAudit
+        if checkpoint or not args.use_drop or args.use_dust3r or opt.densify_grad_threshold <= 0:
+            raise ValueError("Observation runs require fresh opacity-Drop training and a positive threshold")
+        budget = None
+        if args.observation_mode in ("matched", "rerank"):
+            with open(args.observation_budget) as f:
+                budget = {int(row["step"]): row for row in csv.DictReader(f)}
+        audit = ObservationAudit(gaussians.denom, args.observation_dir, args.observation_mode, budget)
+        gaussians.observation_audit = audit
+    weak_sh = getattr(args, "weak_sh_weight", 0.0)
+    if weak_sh:
+        from utils.sh_support import weak_band_loss
+        train_centers = torch.stack([cam.camera_center.detach() for cam in scene.getTrainCameras()])
+
 
     # 如果指定了断点模型，就加载 .pth 文件并 恢复模型参数
     if checkpoint:
         (model_params, first_iter) = torch.load(checkpoint)
         gaussians.restore(model_params, opt)
+
+    history = None
+    cycle_arm = getattr(args, 'cycle_arm', None)
+    end_iter = opt.iterations
+    if cycle_arm:
+        from utils.four_view_drop import CycleMasks, Coverage, contributing, restore_fork, save_fork
+        from gaussian_renderer import _scheduled_drop_rate
+        split = opt.densify_until_iter
+        n_views = len(scene.getTrainCameras())
+        window = getattr(args, 'cycle_window', False)
+        if window:
+            from utils.camera_window_drop import WindowMasks, CameraRounds
+            if n_views not in (4,6,9) or cycle_arm=='G' or args.cycle_history:
+                raise ValueError("Unsupported window protocol")
+            split = ((split+n_views-1)//n_views)*n_views
+        if not (0 < split < end_iter and (window or split % 4 == end_iter % 4 == 0) and
+                (window or n_views == 4) and args.use_drop and not args.use_dust3r and
+                args.drop_policy == 'uniform' and args.drop_rate <= 0.25 and args.cycle_fork and not checkpoint):
+            raise ValueError('Unsupported four-camera fork settings')
+        if cycle_arm == 'prefix':
+            end_iter = split
+        else:
+            first_iter = restore_fork(args.cycle_fork, gaussians, opt, scene, split)
+            if window:
+                masks = WindowMasks(cycle_arm, n_views, gaussians.get_xyz.device, 20261203 + args.cycle_seed)
+                rounds = CameraRounds(scene.model_path, n_views, cycle_arm, end_iter-first_iter)
+            else:
+                masks = CycleMasks(cycle_arm, gaussians.get_xyz.device, 20261203 + args.cycle_seed)
+            coverage = Coverage(scene.model_path, args.cycle_weighted)
+            if args.cycle_history or cycle_arm == 'G':
+                from utils.view_history import ViewHistory
+                history = ViewHistory([v.image_name for v in scene.getTrainCameras()], scene.model_path)
 
     # 设置背景颜色
     bg_color = [1, 1, 1] if dataset.white_background else [0, 0, 0]
@@ -66,11 +115,11 @@ def training(args, dataset, opt, pipe, testing_iterations, saving_iterations, ch
     # viewpoint_stack: 相机视角池
     viewpoint_stack, augview_stack = None, None
     ema_loss_for_log = 0.0
-    progress_bar = tqdm(range(first_iter, opt.iterations), desc="Training progress")
+    progress_bar = tqdm(total=end_iter-first_iter, desc=f"Training {cycle_arm or 'progress'}", dynamic_ncols=True)
     first_iter += 1
 
     # 训练主循环
-    for iteration in range(first_iter, opt.iterations + 1):   
+    for iteration in range(first_iter, end_iter + 1):
 
         # 尝试建立与外部 GUI 的连接（可视化渲染）    
         if network_gui.conn == None:
@@ -130,13 +179,25 @@ def training(args, dataset, opt, pipe, testing_iterations, saving_iterations, ch
         bg = torch.rand((3), device="cuda") if opt.random_background else background
         
         # 调用渲染函数，得到渲染结果 render_pkg
+        multiplier_args = {}
+        if cycle_arm in ('A', 'F', 'G','shift'):
+            slot = n_views - 1 - len(viewpoint_stack)
+            prob = _scheduled_drop_rate(args.drop_rate, args.drop_schedule, iteration, opt.iterations)
+            if cycle_arm == 'G':
+                prob = history.probability((iteration-split-1)//4, viewpoint_cam.image_name, prob, gaussians.get_xyz.detach())
+            multiplier_args['drop_multiplier'] = masks.multiplier(gaussians.get_xyz, slot, prob)
         if args.use_drop:
+            policy = getattr(args, "drop_policy", "uniform")
+            if policy == "late_optical":
+                policy = "optical" if iteration >= opt.densify_until_iter else "uniform"
             render_pkg = render(
                 viewpoint_cam, gaussians, pipe, bg,
                 is_train=True, iteration=iteration,
                 drop_rate=args.drop_rate,
                 drop_schedule=args.drop_schedule,
                 drop_max_steps=opt.iterations,
+                drop_policy=policy,
+                **multiplier_args,
             )
         else:
             render_pkg = render(viewpoint_cam, gaussians, pipe, bg)
@@ -144,11 +205,39 @@ def training(args, dataset, opt, pipe, testing_iterations, saving_iterations, ch
         image, viewspace_point_tensor, visibility_filter, radii = render_pkg["render"], \
             render_pkg["viewspace_points"], render_pkg["visibility_filter"], render_pkg["radii"]
 
+        if cycle_arm in ('A', 'F', 'G','shift'):
+            cycle = (iteration - split - 1) // n_views
+            need_history = history is not None and (cycle_arm == 'G' or cycle % 25 in (0,1))
+            support = contributing(render, viewpoint_cam, gaussians, pipe, bg) if cycle % 25 == 0 or need_history else None
+            if need_history:
+                history.record(cycle, slot, viewpoint_cam.image_name, support, iteration)
+            kept = render_pkg['drop_compensation'] > 0
+            if window:
+                rounds.observe(cycle, slot, viewpoint_cam.image_name, bg, visibility_filter, support, kept, prob)
+            else:
+                coverage.observe(iteration, slot, viewpoint_cam.image_name, bg, visibility_filter,
+                                 support if cycle % 25 == 0 else None, kept)
+        if args.use_drop and policy == "optical" and iteration % 250 == 0:
+            with torch.no_grad():
+                sampled = visibility_filter & (render_pkg["drop_compensation"] > 0)
+                linear = gaussians.get_opacity[:, 0] * render_pkg["drop_compensation"]
+                print(f"center_clip_probe step={iteration} visible_kept={int(sampled.sum())} "
+                      f"linear_above_099={int(((linear > 0.99) & sampled).sum())}")
         # Loss
         # 调用 cal_loss 函数，计算所有设定的损失（L1、SSIM、轮廓、单目深度）
         loss, Ll1 = cal_loss(opt, args, image, render_pkg, viewpoint_cam, bg, tb_writer=tb_writer, iteration=iteration, mono_loss_type=args.mono_loss_type)
 
         # 反向传播误差，记录迭代结束时间
+        if getattr(args, "band_weight", 0.0):
+            from utils.silhouette_band import band_loss
+            loss = loss + args.band_weight * band_loss(render_pkg["rendered_alpha"], viewpoint_cam.mask)
+        if weak_sh and gaussians.active_sh_degree >= 2:
+            # Cycle over bounded slices without consuming the baseline RNG stream.
+            stride = max(1, (len(gaussians.get_xyz) + 2047) // 2048)
+            subset = slice(iteration % stride, None, stride)
+            penalty = weak_band_loss(gaussians.get_xyz[subset], train_centers,
+                                     gaussians._features_rest[subset, 3:8])
+            loss = loss + weak_sh * penalty
         loss.backward()
         iter_end.record()  # type: ignore
 
@@ -160,7 +249,8 @@ def training(args, dataset, opt, pipe, testing_iterations, saving_iterations, ch
             if iteration % 10 == 0:
                 progress_bar.set_postfix({'Loss': f"{ema_loss_for_log:.{7}f}",  'n': f"{num_gauss}"})
                 progress_bar.update(10)
-            if iteration == opt.iterations:
+            if iteration == end_iter:
+                progress_bar.update(max(0, progress_bar.total-progress_bar.n))
                 progress_bar.close()
 
             # Log and save
@@ -175,11 +265,22 @@ def training(args, dataset, opt, pipe, testing_iterations, saving_iterations, ch
                 # Keep track of max radii in image-space for pruning
                 gaussians.max_radii2D[visibility_filter] = torch.max(gaussians.max_radii2D[visibility_filter], radii[visibility_filter])
                 gaussians.add_densification_stats(viewspace_point_tensor, visibility_filter)
+                if audit is not None:
+                    audit.observe(viewspace_point_tensor.grad, visibility_filter, render_pkg["drop_compensation"] > 0)
 
                 # 将重要点进一步细化增加点数（密度提升）
                 if iteration > opt.densify_from_iter and iteration % opt.densification_interval == 0:
                     size_threshold = 20 if iteration > opt.opacity_reset_interval else None
-                    gaussians.densify_and_prune(opt.densify_grad_threshold, 0.005, scene.cameras_extent, size_threshold)
+                    scores = None
+                    if audit is not None:
+                        small = gaussians.get_scaling.amax(dim=1) <= gaussians.percent_dense * scene.cameras_extent
+                        scores = audit.decide(iteration, gaussians.xyz_gradient_accum, gaussians.denom,
+                                              small, opt.densify_grad_threshold)
+                    prune_args = (opt.densify_grad_threshold, 0.005, scene.cameras_extent, size_threshold)
+                    if scores is None:
+                        gaussians.densify_and_prune(*prune_args)
+                    else:
+                        gaussians.densify_and_prune(*prune_args, selection_scores=scores)
 
                 # 重设透明度
                 if iteration % opt.opacity_reset_interval == 0 or (dataset.white_background and iteration == opt.densify_from_iter):
@@ -200,6 +301,10 @@ def training(args, dataset, opt, pipe, testing_iterations, saving_iterations, ch
                     pose_optimizer.zero_grad(set_to_none = True)
                     _ = update_pose(viewpoint_cam)
 
+            if cycle_arm == 'prefix' and iteration == end_iter:
+                if viewpoint_stack:
+                    raise RuntimeError('Fork must begin a fresh camera cycle')
+                save_fork(args.cycle_fork, gaussians, iteration, scene)
             # 保存 Checkpoint，保存 .pth 断点模型
             if (iteration in checkpoint_iterations):
                 print("\n[ITER {}] Saving Checkpoint".format(iteration))
@@ -436,6 +541,18 @@ if __name__ == "__main__":
     parser.add_argument('--mono_depth_weight', type=float, default=0.0005, help="The rate of monodepth loss")
     parser.add_argument('--lambda_t_norm', type=float, default=0.0005)
     parser.add_argument('--mono_loss_type', type=str, default="mid")
+    parser.add_argument('--cycle_window', action='store_true')
+    parser.add_argument('--cycle_seed', type=int, default=0)
+    parser.add_argument('--cycle_history', action='store_true')
+    parser.add_argument('--cycle_weighted', action='store_true')
+    parser.add_argument('--cycle_arm', choices=['prefix','A','F','G','shift'])
+    parser.add_argument('--cycle_fork')
+    parser.add_argument('--observation_mode', choices=['audit', 'retained', 'matched', 'rerank'])
+    parser.add_argument('--observation_dir')
+    parser.add_argument('--observation_budget')
+    parser.add_argument('--band_weight', type=float, default=0.0)
+    parser.add_argument('--weak_sh_weight', type=float, default=0.0)
+    parser.add_argument('--drop_policy', choices=['uniform','shape','late_optical'], default='uniform')
     parser.add_argument('--use_drop', action='store_true', default=False,
                         help='Enable DropGaussian opacity dropout during training')
     parser.add_argument('--drop_rate', type=float, default=0.2,
@@ -451,7 +568,7 @@ if __name__ == "__main__":
         print(f"DropGaussian: drop_rate={args.drop_rate}, schedule={args.drop_schedule}, steps={args.iterations}")
 
     # Initialize system state (RNG)
-    safe_state(args.quiet)
+    safe_state(args.quiet, args.cycle_seed)
 
     # Start GUI server, configure and run training
     network_gui.init(args.ip, args.port)

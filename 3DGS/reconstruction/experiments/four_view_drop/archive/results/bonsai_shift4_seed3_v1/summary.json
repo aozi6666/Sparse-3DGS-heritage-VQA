@@ -1,0 +1,172 @@
+{
+  "scene": "bonsai",
+  "seed": 3,
+  "train_views": 4,
+  "test_views": 37,
+  "fork_step": 6000,
+  "A": {
+    "metrics": {
+      "sh2_psnr": 18.517951733357197,
+      "sh2_ssim": 0.8924952664890805,
+      "sh2_lpips_standard": 0.09863613505621215,
+      "mask_iou": 0.7919957798880499
+    },
+    "eligible_rounds": 998,
+    "probe_rounds": 39,
+    "above_bound": 8100044,
+    "drop_rate": 0.16000401727440255,
+    "projected_guaranteed_group_miss_rate": 0.009629444620372822,
+    "protected_samples": 1340736,
+    "protected_missed": 10294,
+    "protected_miss_rate": 0.007677872452145687,
+    "protected_missed_mass_rate": 0.00542049508477323,
+    "by_contributing_views": {
+      "1": {
+        "samples": 1172999,
+        "missed": 187109,
+        "miss_rate": 0.1595133499687553,
+        "mass": 1629443.565423352,
+        "missed_mass": 254396.35255859475,
+        "missed_mass_rate": 0.1561246783606765
+      },
+      "2": {
+        "samples": 332640,
+        "missed": 8582,
+        "miss_rate": 0.025799663299663298,
+        "mass": 767136.6204756079,
+        "missed_mass": 20242.40938368411,
+        "missed_mass_rate": 0.026386967905578877
+      },
+      "3": {
+        "samples": 256760,
+        "missed": 1182,
+        "miss_rate": 0.00460352079763203,
+        "mass": 726023.8734289211,
+        "missed_mass": 3376.972923891223,
+        "missed_mass_rate": 0.004651324904706228
+      },
+      "4": {
+        "samples": 751336,
+        "missed": 530,
+        "miss_rate": 0.0007054100961487271,
+        "mass": 3327562.5073699625,
+        "missed_mass": 2511.323025886303,
+        "missed_mass_rate": 0.0007547034865082675
+      }
+    }
+  },
+  "F": {
+    "metrics": {
+      "sh2_psnr": 18.501222430048763,
+      "sh2_ssim": 0.8925198187699189,
+      "sh2_lpips_standard": 0.09880048157395543,
+      "mask_iou": 0.7912116082938941
+    },
+    "eligible_rounds": 998,
+    "probe_rounds": 39,
+    "above_bound": 0,
+    "drop_rate": 0.16001525684421206,
+    "projected_guaranteed_group_miss_rate": 0.0,
+    "protected_samples": 1341818,
+    "protected_missed": 0,
+    "protected_miss_rate": 0.0,
+    "protected_missed_mass_rate": 0.0,
+    "by_contributing_views": {
+      "1": {
+        "samples": 1170522,
+        "missed": 187732,
+        "miss_rate": 0.16038314529756809,
+        "mass": 1628283.1174880452,
+        "missed_mass": 261188.52357122186,
+        "missed_mass_rate": 0.16040731539006423
+      },
+      "2": {
+        "samples": 334234,
+        "missed": 0,
+        "miss_rate": 0.0,
+        "mass": 771290.7892115492,
+        "missed_mass": 0.0,
+        "missed_mass_rate": 0.0
+      },
+      "3": {
+        "samples": 258226,
+        "missed": 0,
+        "miss_rate": 0.0,
+        "mass": 725640.978930597,
+        "missed_mass": 0.0,
+        "missed_mass_rate": 0.0
+      },
+      "4": {
+        "samples": 749358,
+        "missed": 0,
+        "miss_rate": 0.0,
+        "mass": 3324250.6544839623,
+        "missed_mass": 0.0,
+        "missed_mass_rate": 0.0
+      }
+    }
+  },
+  "shift": {
+    "metrics": {
+      "sh2_psnr": 18.493927697877627,
+      "sh2_ssim": 0.8927344132114101,
+      "sh2_lpips_standard": 0.09855914659596779,
+      "mask_iou": 0.7904950509200225
+    },
+    "eligible_rounds": 998,
+    "probe_rounds": 39,
+    "above_bound": 6819536,
+    "drop_rate": 0.16001509972782538,
+    "projected_guaranteed_group_miss_rate": 0.006024800190002647,
+    "protected_samples": 1340980,
+    "protected_missed": 5207,
+    "protected_miss_rate": 0.003882981103372161,
+    "protected_missed_mass_rate": 0.0024539245212950914,
+    "by_contributing_views": {
+      "1": {
+        "samples": 1170934,
+        "missed": 187241,
+        "miss_rate": 0.15990739016887373,
+        "mass": 1630863.7699673288,
+        "missed_mass": 260470.29052033086,
+        "missed_mass_rate": 0.15971308904946052
+      },
+      "2": {
+        "samples": 333381,
+        "missed": 5207,
+        "miss_rate": 0.015618766516388157,
+        "mass": 769798.1539520859,
+        "missed_mass": 11825.35887402634,
+        "missed_mass_rate": 0.015361635791558912
+      },
+      "3": {
+        "samples": 258262,
+        "missed": 0,
+        "miss_rate": 0.0,
+        "mass": 732063.6831350023,
+        "missed_mass": 0.0,
+        "missed_mass_rate": 0.0
+      },
+      "4": {
+        "samples": 749337,
+        "missed": 0,
+        "miss_rate": 0.0,
+        "mass": 3317096.0287340456,
+        "missed_mass": 0.0,
+        "missed_mass_rate": 0.0
+      }
+    }
+  },
+  "F_minus_A": {
+    "sh2_psnr": -0.01672930330843414,
+    "sh2_ssim": 2.4552280838419094e-05,
+    "sh2_lpips_standard": 0.00016434651774328846,
+    "mask_iou": -0.0007841715941557803
+  },
+  "F_minus_shift": {
+    "sh2_psnr": 0.007294732171136076,
+    "sh2_ssim": -0.00021459444149118934,
+    "sh2_lpips_standard": 0.00024133497798764503,
+    "mask_iou": 0.0007165573738716624
+  }
+}

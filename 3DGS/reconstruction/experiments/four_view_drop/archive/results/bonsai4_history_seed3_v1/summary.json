@@ -1,0 +1,112 @@
+{
+  "scene": "bonsai",
+  "seed": 3,
+  "F": {
+    "metrics": {
+      "sh2_psnr": 18.29018734596871,
+      "sh2_ssim": 0.8906157790003596,
+      "sh2_lpips_standard": 0.10094983835478087,
+      "mask_iou": 0.7832744685379235,
+      "repeated_drop": 0,
+      "total_drops": 41109071,
+      "projected_multi": 40091001,
+      "projected_missed": 0,
+      "contributing_multi": 1379972,
+      "contributing_missed": 0,
+      "contribution_probe_cycles": 40,
+      "projected_miss_rate": 0.0,
+      "contributing_miss_rate": 0.0
+    },
+    "per_camera_drop": {
+      "DSCF5716": 0.15992540520341914,
+      "DSCF5847": 0.1600708424805767,
+      "DSCF5587": 0.1599688448783222,
+      "DSCF5790": 0.16009393245831194
+    },
+    "single_view": {
+      "k": 1,
+      "samples": 1151477,
+      "missed": 183504,
+      "high_samples": 58851,
+      "high_missed": 9468,
+      "mass": 1656546.7006491418,
+      "dropped_mass": 262229.9395906959,
+      "missed_mass": 262229.9395906959,
+      "high_missed_mass": 133654.7682132721,
+      "miss_rate": 0.15936401682361,
+      "high_miss_rate": 0.16088086863434775,
+      "fully_missed_mass_fraction": 0.15829915298369632,
+      "dropped_mass_fraction": 0.15829915298369632,
+      "fully_missed_fraction_of_all_mass": 0.03960535708093218,
+      "high_fully_missed_fraction_of_all_mass": 0.020186271746537365
+    },
+    "forecast": {
+      "pairs": 40,
+      "predicted": 58851,
+      "exact": 57128,
+      "same_dominant_rate": 1.0,
+      "same_sole_rate": 0.9967375235764898,
+      "exact_precision": 0.9707226725119369,
+      "target_mass_recall": 0.9832837014269901,
+      "target_mass_share": 0.1289797845370344,
+      "passes": true
+    }
+  },
+  "G": {
+    "metrics": {
+      "sh2_psnr": 18.273236223169274,
+      "sh2_ssim": 0.8908215761184692,
+      "sh2_lpips_standard": 0.10035340638982283,
+      "mask_iou": 0.7833624675467208,
+      "repeated_drop": 0,
+      "total_drops": 41109326,
+      "projected_multi": 40091000,
+      "projected_missed": 0,
+      "contributing_multi": 1379598,
+      "contributing_missed": 0,
+      "contribution_probe_cycles": 40,
+      "projected_miss_rate": 0.0,
+      "contributing_miss_rate": 0.0
+    },
+    "per_camera_drop": {
+      "DSCF5716": 0.15992833232129788,
+      "DSCF5847": 0.1600773506469242,
+      "DSCF5587": 0.15996562193470035,
+      "DSCF5790": 0.160091690410575
+    },
+    "single_view": {
+      "k": 1,
+      "samples": 1153429,
+      "missed": 179070,
+      "high_samples": 61069,
+      "high_missed": 5036,
+      "mass": 1695177.9145536385,
+      "dropped_mass": 194268.390204751,
+      "missed_mass": 194268.39020475096,
+      "high_missed_mass": 76766.65197467804,
+      "miss_rate": 0.15525012809631109,
+      "high_miss_rate": 0.08246409798752231,
+      "fully_missed_mass_fraction": 0.11460059061464604,
+      "dropped_mass_fraction": 0.11460059061464606,
+      "fully_missed_fraction_of_all_mass": 0.02934114510840559,
+      "high_fully_missed_fraction_of_all_mass": 0.011594379675980938
+    },
+    "forecast": {
+      "pairs": 40,
+      "predicted": 61069,
+      "exact": 59804,
+      "same_dominant_rate": 1.0,
+      "same_sole_rate": 0.9957588956753836,
+      "exact_precision": 0.9792857259820859,
+      "target_mass_recall": 0.9891666386268012,
+      "target_mass_share": 0.1438126696960537,
+      "passes": true
+    }
+  },
+  "G_minus_F": {
+    "sh2_psnr": -0.016951122799437,
+    "sh2_ssim": 0.00020579711810964074,
+    "sh2_lpips_standard": -0.0005964319649580385,
+    "mask_iou": 8.799900879730149e-05
+  }
+}

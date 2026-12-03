@@ -1,0 +1,19 @@
+{
+  "mode": "retained",
+  "training_seconds": 215,
+  "final_points": 134325,
+  "windows": 54,
+  "sh2_psnr": 18.490080179486956,
+  "sh2_ssim": 0.8766361747469221,
+  "sh2_lpips_standard": 0.1154104012463774,
+  "mask_iou": 0.8018534055777958,
+  "projected": 179318816,
+  "retained": 164851839,
+  "dropped_nonzero": 0,
+  "original_candidates": 168913,
+  "retained_candidates": 189852,
+  "equal_budget_swaps": 5446,
+  "retained_only_single": 0,
+  "clones": 182586,
+  "splits": 7266
+}

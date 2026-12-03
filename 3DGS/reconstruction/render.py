@@ -155,6 +155,7 @@ def render_set(model_path, name, iteration, views: List[Camera], gaussians, pipe
     psnrs = 0.
     lpipss = 0.
     depths = []
+    diagnostic_rows = []
 
     # 遍历每个视角进行渲染
     for idx, view in enumerate(tqdm(views, desc="Rendering progress")):
@@ -212,11 +213,37 @@ def render_set(model_path, name, iteration, views: List[Camera], gaussians, pipe
         psnrs += psnr(rendering, gt).mean().item()
         lpipss += lpips_fn(rendering, gt, normalize=bool(getattr(extra_opts, "full_scene", False))).item() # full-scene protocol: [0,1] -> [-1,1]
 
+        if getattr(extra_opts, "sh_diagnosis", False):
+            mask = view.mask
+            if mask is None or gaussians.active_sh_degree != 2:
+                raise ValueError("SH diagnosis requires foreground masks and active SH degree 2")
+            degree = gaussians.active_sh_degree
+            try:
+                gaussians.active_sh_degree = 1
+                low = render(view, gaussians, pipeline, background)["render"]
+            finally:
+                gaussians.active_sh_degree = degree
+            fg = mask.squeeze(0) > 0.5
+            row = {"view": view.image_name, "foreground_fraction": fg.float().mean().item()}
+            alpha = render_pkg["rendered_alpha"].squeeze() > 0.5
+            row["mask_iou"] = ((alpha & fg).sum() / (alpha | fg).sum().clamp_min(1)).item()
+            for label, rgb in (("sh2", rendering), ("sh1", low)):
+                row[label + "_ssim"] = ssim(rgb, gt).mean().item()
+                row[label + "_psnr"] = psnr(rgb, gt).mean().item()
+                err = (rgb - gt).square().mean(dim=0)
+                for region, selected in (("fg", fg), ("bg", ~fg)):
+                    row[label + "_" + region + "_mse"] = err[selected].mean().item() if selected.any() else None
+                row[label + "_lpips_standard"] = lpips_fn(rgb.clamp(0, 1), gt, normalize=True).item()
+            diagnostic_rows.append(row)
+
         # 保存渲染图与 GT 图像
         if save_images:
             torchvision.utils.save_image(rendering, os.path.join(render_path, '{0:05d}'.format(idx) + ".png"))
             torchvision.utils.save_image(gt, os.path.join(gts_path, '{0:05d}'.format(idx) + ".png"))
 
+    if diagnostic_rows:
+        with open(os.path.join(model_path, name, "ours_{}".format(iteration), "diagnosis.json"), "w") as f:
+            json.dump(diagnostic_rows, f, indent=2)
     print(f'{name} SSIM: {ssims / len(views)}')
     print(f'{name} PSNR: {psnrs / len(views)}')
     print(f'{name} LPIPS: {lpipss / len(views)}')
@@ -415,6 +442,7 @@ if __name__ == "__main__":
     parser.add_argument("--camera_name", type=str, default=None, help="Render only this original camera name in the selected split")
     parser.add_argument("--skip_train", action="store_true")
     parser.add_argument("--skip_test", action="store_true")
+    parser.add_argument("--sh_diagnosis", action="store_true")
     parser.add_argument("--skip_all", action="store_true")
     parser.add_argument("--quiet", action="store_true")
     parser.add_argument("--not_saveimages", action="store_true")

@@ -1,0 +1,44 @@
+{
+  "scene": "garden",
+  "seed": 3,
+  "mask_seed": 20261206,
+  "test_views": 24,
+  "A": {
+    "sh2_psnr": 30.773751656214397,
+    "sh2_ssim": 0.9832273498177528,
+    "sh2_lpips_standard": 0.014905254628198842,
+    "mask_iou": 0.9210251073042551,
+    "repeated_drop": 2143018,
+    "total_drops": 11053414,
+    "projected_multi": 17272000,
+    "projected_missed": 12720,
+    "contributing_multi": 689045,
+    "contributing_missed": 927,
+    "contribution_probe_cycles": 40,
+    "projected_miss_rate": 0.0007364520611394164,
+    "contributing_miss_rate": 0.0013453402898214195
+  },
+  "F": {
+    "sh2_psnr": 30.754913806915283,
+    "sh2_ssim": 0.9832871953646342,
+    "sh2_lpips_standard": 0.01482659112662077,
+    "mask_iou": 0.920707032084465,
+    "repeated_drop": 0,
+    "total_drops": 11054749,
+    "projected_multi": 17272000,
+    "projected_missed": 0,
+    "contributing_multi": 688944,
+    "contributing_missed": 0,
+    "contribution_probe_cycles": 40,
+    "projected_miss_rate": 0.0,
+    "contributing_miss_rate": 0.0
+  },
+  "F_minus_A": {
+    "sh2_psnr": -0.01883784929911414,
+    "sh2_ssim": 5.984554688132082e-05,
+    "sh2_lpips_standard": -7.866350157807213e-05,
+    "mask_iou": -0.0003180752197901038
+  },
+  "F_higher_psnr_views": 8,
+  "schedule_sha256": "94f8c0768eeb1da30ffb44ce2c6b99af315e2394942de2a8d67000629347c947"
+}

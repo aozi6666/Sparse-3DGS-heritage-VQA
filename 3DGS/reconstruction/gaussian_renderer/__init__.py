@@ -29,7 +29,7 @@ def _scheduled_drop_rate(drop_rate, drop_schedule, iteration, drop_max_steps):
     return min(max(p, 0.0), 0.999)
 
 def render(viewpoint_camera, pc : GaussianModel, pipe, bg_color : torch.Tensor, scaling_modifier = 1.0, override_color = None,
-           is_train=False, iteration=0, drop_rate=0.2, drop_schedule="linear", drop_max_steps=10000):
+           is_train=False, iteration=0, drop_rate=0.2, drop_schedule="linear", drop_max_steps=10000, drop_policy="uniform", drop_multiplier=None):
     """
     Render the scene. 
     
@@ -70,10 +70,20 @@ def render(viewpoint_camera, pc : GaussianModel, pipe, bg_color : torch.Tensor, 
 
     # DropGaussian: train-time opacity dropout + compensation (nn.Dropout keeps E[opacity])
     if is_train:
-        compensation = torch.ones(opacity.shape[0], dtype=torch.float32, device="cuda")
         p = _scheduled_drop_rate(drop_rate, drop_schedule, iteration, drop_max_steps)
-        compensation = torch.nn.Dropout(p=p)(compensation)
-        opacity = opacity * compensation[:, None]
+        if drop_multiplier is not None:
+            compensation = drop_multiplier
+        elif drop_policy == "shape":
+            from .shape_drop import probabilities
+            keep = 1 - probabilities(pc.get_scaling, p)
+            compensation = torch.bernoulli(keep) / keep
+        else:
+            compensation = torch.nn.Dropout(p=p)(torch.ones_like(opacity[:, 0]))
+        if drop_policy == "optical":
+            from .optical_drop import compensate
+            opacity = compensate(opacity, compensation)
+        else:
+            opacity = opacity * compensation[:, None]
 
     # If precomputed 3d covariance is provided, use it. If not, then it will be computed from
     # scaling / rotation by the rasterizer.
@@ -117,6 +127,7 @@ def render(viewpoint_camera, pc : GaussianModel, pipe, bg_color : torch.Tensor, 
     # They will be excluded from value updates used in the splitting criteria.
     return {"render": rendered_image,
             "viewspace_points": screenspace_points,
+            "drop_compensation": compensation if is_train else None,
             "visibility_filter" : radii > 0,
             "radii": radii,
             "rendered_depth": rendered_depth, # depth

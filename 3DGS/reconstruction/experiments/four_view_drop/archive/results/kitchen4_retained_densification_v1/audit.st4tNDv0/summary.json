@@ -1,0 +1,19 @@
+{
+  "mode": "audit",
+  "training_seconds": 217,
+  "final_points": 119349,
+  "windows": 54,
+  "sh2_psnr": 18.545784977504184,
+  "sh2_ssim": 0.8786404081753322,
+  "sh2_lpips_standard": 0.11426276649747576,
+  "mask_iou": 0.7939147957733699,
+  "projected": 166485739,
+  "retained": 153152414,
+  "dropped_nonzero": 0,
+  "original_candidates": 168239,
+  "retained_candidates": 189584,
+  "equal_budget_swaps": 5417,
+  "retained_only_single": 0,
+  "clones": 161218,
+  "splits": 7021
+}

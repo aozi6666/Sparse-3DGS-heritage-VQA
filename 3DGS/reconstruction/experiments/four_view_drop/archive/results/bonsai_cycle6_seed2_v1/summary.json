@@ -1,0 +1,147 @@
+{
+  "scene": "bonsai",
+  "seed": 2,
+  "train_views": 6,
+  "test_views": 37,
+  "fork_step": 6000,
+  "A": {
+    "metrics": {
+      "sh2_psnr": 22.70132301949166,
+      "sh2_ssim": 0.9258185318998389,
+      "sh2_lpips_standard": 0.06467081908438657,
+      "mask_iou": 0.9221132752057668
+    },
+    "eligible_rounds": 666,
+    "probe_rounds": 27,
+    "above_bound": 6205007,
+    "drop_rate": 0.15997617588972862,
+    "projected_guaranteed_group_miss_rate": 0.0003322574346183732,
+    "protected_samples": 1093835,
+    "protected_missed": 518,
+    "protected_miss_rate": 0.0004735631973743755,
+    "protected_missed_mass_rate": 0.00016525661570675982,
+    "by_contributing_views": {
+      "1": {
+        "samples": 514109,
+        "missed": 81502,
+        "miss_rate": 0.158530583981218,
+        "mass": 708463.4003779525,
+        "missed_mass": 112395.33830983193,
+        "missed_mass_rate": 0.15864664039083887
+      },
+      "2": {
+        "samples": 21729,
+        "missed": 601,
+        "miss_rate": 0.02765888904229371,
+        "mass": 27499.960249548,
+        "missed_mass": 701.8591163355333,
+        "missed_mass_rate": 0.025522186576508572
+      },
+      "3": {
+        "samples": 23429,
+        "missed": 108,
+        "miss_rate": 0.004609671774296812,
+        "mass": 29875.01598016893,
+        "missed_mass": 153.836262485043,
+        "missed_mass_rate": 0.005149328207461367
+      },
+      "4": {
+        "samples": 104302,
+        "missed": 83,
+        "miss_rate": 0.0007957661406300933,
+        "mass": 311332.12938158424,
+        "missed_mass": 245.09718784967276,
+        "missed_mass_rate": 0.0007872531124125303
+      },
+      "5": {
+        "samples": 327919,
+        "missed": 40,
+        "miss_rate": 0.00012198134295359525,
+        "mass": 1505585.3491619881,
+        "missed_mass": 197.96202769313516,
+        "missed_mass_rate": 0.00013148509169760533
+      },
+      "6": {
+        "samples": 625706,
+        "missed": 9,
+        "miss_rate": 1.4383752113612463e-05,
+        "mass": 4790805.980552169,
+        "missed_mass": 187.39656472342904,
+        "missed_mass_rate": 3.9115874340173234e-05
+      }
+    }
+  },
+  "F": {
+    "metrics": {
+      "sh2_psnr": 22.688228607177734,
+      "sh2_ssim": 0.925864619177741,
+      "sh2_lpips_standard": 0.06490616087575217,
+      "mask_iou": 0.921844529139029
+    },
+    "eligible_rounds": 666,
+    "probe_rounds": 27,
+    "above_bound": 0,
+    "drop_rate": 0.15996761577069699,
+    "projected_guaranteed_group_miss_rate": 0.0,
+    "protected_samples": 1093525,
+    "protected_missed": 0,
+    "protected_miss_rate": 0.0,
+    "protected_missed_mass_rate": 0.0,
+    "by_contributing_views": {
+      "1": {
+        "samples": 514405,
+        "missed": 81722,
+        "miss_rate": 0.15886704056142534,
+        "mass": 712912.9218214813,
+        "missed_mass": 113355.95986698147,
+        "missed_mass_rate": 0.15900393497898563
+      },
+      "2": {
+        "samples": 22175,
+        "missed": 6,
+        "miss_rate": 0.0002705749718151071,
+        "mass": 27567.944871181444,
+        "missed_mass": 1.749502353311982,
+        "missed_mass_rate": 6.346147170153587e-05
+      },
+      "3": {
+        "samples": 23775,
+        "missed": 0,
+        "miss_rate": 0.0,
+        "mass": 30098.692459721802,
+        "missed_mass": 0.0,
+        "missed_mass_rate": 0.0
+      },
+      "4": {
+        "samples": 102592,
+        "missed": 0,
+        "miss_rate": 0.0,
+        "mass": 301757.1020567554,
+        "missed_mass": 0.0,
+        "missed_mass_rate": 0.0
+      },
+      "5": {
+        "samples": 327815,
+        "missed": 0,
+        "miss_rate": 0.0,
+        "mass": 1513164.6837095234,
+        "missed_mass": 0.0,
+        "missed_mass_rate": 0.0
+      },
+      "6": {
+        "samples": 626478,
+        "missed": 0,
+        "miss_rate": 0.0,
+        "mass": 4788091.869758582,
+        "missed_mass": 0.0,
+        "missed_mass_rate": 0.0
+      }
+    }
+  },
+  "F_minus_A": {
+    "sh2_psnr": -0.01309441231392583,
+    "sh2_ssim": 4.6087277902118196e-05,
+    "sh2_lpips_standard": 0.00023534179136559807,
+    "mask_iou": -0.00026874606673776835
+  }
+}

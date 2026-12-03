@@ -1,0 +1,49 @@
+{
+  "run_G": true,
+  "probes": {
+    "bonsai_2": {
+      "pairs": 40,
+      "predicted": 57946,
+      "exact": 56063,
+      "same_dominant_rate": 1.0,
+      "same_sole_rate": 0.9972388085458875,
+      "exact_precision": 0.9675042280744142,
+      "target_mass_recall": 0.9855180506260716,
+      "target_mass_share": 0.13074137270993785,
+      "passes": true
+    },
+    "bonsai_3": {
+      "pairs": 40,
+      "predicted": 58851,
+      "exact": 57128,
+      "same_dominant_rate": 1.0,
+      "same_sole_rate": 0.9967375235764898,
+      "exact_precision": 0.9707226725119369,
+      "target_mass_recall": 0.9832837014269901,
+      "target_mass_share": 0.1289797845370344,
+      "passes": true
+    },
+    "garden_2": {
+      "pairs": 40,
+      "predicted": 0,
+      "exact": 0,
+      "same_dominant_rate": null,
+      "same_sole_rate": null,
+      "exact_precision": null,
+      "target_mass_recall": null,
+      "target_mass_share": 0.0,
+      "passes": false
+    },
+    "garden_3": {
+      "pairs": 40,
+      "predicted": 0,
+      "exact": 0,
+      "same_dominant_rate": null,
+      "same_sole_rate": null,
+      "exact_precision": null,
+      "target_mass_recall": null,
+      "target_mass_share": 0.0,
+      "passes": false
+    }
+  }
+}
