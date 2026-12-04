@@ -69,6 +69,27 @@ flowchart TD
 
 **论文可用结论。** 在相近的实际丢弃率下，按相机轮次组织互补采样能避免满足有效视角数条件的高斯在一轮内失去全部贡献机会。错位对照和六、九视角实验支持这一机制。现有画质实验只支持部分场景的小幅收益，尚不足以推断跨场景的普遍提升或统计等效。
 
+## 四视角三方消融与同种子重复（2026-12-04）
+
+在 bonsai 和 garden 各使用四个训练视角和三个配对种子。off 从第 1 步到第 10,000 步关闭 Drop。A 和 F 共用前 6,000 步独立 Drop 训练状态，后 4,000 步分别采用独立采样和互补采样。三组预先固定每一步的相机与背景，各种子内使用同一初始化与留出集。bonsai 取 37 个留出视角，garden 取 24 个。每组先计算视角均值，再按种子计算配对差值。共完成 18 个主实验结果，另有 1 次 A/A 重复。
+
+| 场景 | 配对（前者减后者） | ΔPSNR，均值 ± 种子间样本标准差（dB） | ΔSSIM ↑ | Δ标准 LPIPS ↓ | Δ掩膜 IoU ↑ |
+| --- | --- | ---: | ---: | ---: | ---: |
+| bonsai | A − off | +0.3155 ± 0.0671 | +0.004045 | -0.004049 | +0.012800 |
+| bonsai | F − off | +0.3200 ± 0.1010 | +0.003949 | -0.004008 | +0.013319 |
+| bonsai | F − A | +0.0045 ± 0.0345 | -0.000096 | +0.000041 | +0.000519 |
+| garden | A − off | +0.3342 ± 0.2934 | +0.001195 | -0.000549 | +0.001527 |
+| garden | F − off | +0.3138 ± 0.2494 | +0.001155 | -0.000543 | +0.001050 |
+| garden | F − A | -0.0204 ± 0.0476 | -0.000040 | +0.000005 | -0.000477 |
+
+**Drop 本身的作用。** 两个场景的六组配对中，A 和 F 相对 off 均提高 PSNR、SSIM 并降低标准 LPIPS。F 相对 off 的平均 PSNR 增益在 bonsai 为 0.3200 dB，在 garden 为 0.3138 dB。A 单独已获得相近收益。
+
+**互补采样的独立作用。** 第 6,001–10,000 步的理论平均丢弃率为 16.001%，本批 12 个主实验 A/F 分组实测为 15.9980%–16.0071%。在有至少两个有效贡献视角的高斯上，A 的整轮全遗漏率在 bonsai 为 0.7343%–0.7895%，在 garden 为 0.1355%–0.1575%。F 的六组均观测到零次。每个样本对应一个高斯在一个探针轮次中的观测。
+
+**画质增量与重复波动。** 本批 F−A 的平均 PSNR 在 bonsai 为 +0.0045 dB，在 garden 为 −0.0204 dB，六组中三正三负。bonsai 的 seed 3 从同一前缀重复 A，A_repeat−A 为 +0.0518 dB，同组 F−A 为 +0.0397 dB。这一次重复说明同配置也能出现这一量级的差异，单次重复不足以估计完整波动范围。此前 bonsai 三个种子均涨点的结果属于另一批实验。本轮复验支持互补采样改善贡献覆盖，画质上的普遍额外增益尚未得到验证。
+
+[每组绝对指标](results/four_view_drop_controls_v1/metrics.csv) · [逐种子配对差值及 A/A 重复](results/four_view_drop_controls_v1/paired_deltas.csv) · [三种子汇总](results/four_view_drop_controls_v1/summary.csv) · [覆盖分子与分母](results/four_view_drop_controls_v1/coverage.csv) · [逐视角、逐轮与输入顺序校验记录](results/four_view_drop_controls_v1/records.zip) · [实验入口](../drop_controls.py)
+
 ## 结果、实现与复核
 
 - [多种子逐场景画质差值](results/four_view_weighted_multiseed/paired_quality.csv)、[按贡献视角数分组的覆盖统计](results/four_view_weighted_multiseed/coverage_by_group.csv)、[历史可见性预测](results/four_view_history/forecast.json)。
