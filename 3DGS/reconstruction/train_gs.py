@@ -104,6 +104,11 @@ def training(args, dataset, opt, pipe, testing_iterations, saving_iterations, ch
                 from utils.view_history import ViewHistory
                 history = ViewHistory([v.image_name for v in scene.getTrainCameras()], scene.model_path)
 
+    fixed_inputs = None
+    if getattr(args, "paired_camera_background", False):
+        from utils.paired_camera_background import PairedInputs
+        fixed_inputs = PairedInputs(scene, opt.iterations, args.cycle_seed)
+
     # 设置背景颜色
     bg_color = [1, 1, 1] if dataset.white_background else [0, 0, 0]
     background = torch.tensor(bg_color, dtype=torch.float32, device="cuda")
@@ -152,7 +157,11 @@ def training(args, dataset, opt, pipe, testing_iterations, saving_iterations, ch
         # 从训练集相机中 随机选择 一个视角 用于本次训练
         if not viewpoint_stack:
             viewpoint_stack = scene.getTrainCameras().copy()
-        viewpoint_cam = viewpoint_stack.pop(randint(0, len(viewpoint_stack)-1))
+            if fixed_inputs is not None:
+                viewpoint_stack.sort(key=lambda cam: cam.image_name)
+        index = (fixed_inputs.indices[iteration - 1] if fixed_inputs is not None
+                 else randint(0, len(viewpoint_stack) - 1))
+        viewpoint_cam = viewpoint_stack.pop(index)
 
         #  Dust3r 的相机姿态优化
         # 如果启用了 Dust3r，就对 旋转 和 平移 分别 创建优化器，用于细致调整相机位姿
@@ -176,7 +185,10 @@ def training(args, dataset, opt, pipe, testing_iterations, saving_iterations, ch
         if (iteration - 1) == debug_from:
             pipe.debug = True
         # 随机背景 或 固定背景
-        bg = torch.rand((3), device="cuda") if opt.random_background else background
+        if fixed_inputs is not None and opt.random_background:
+            bg = fixed_inputs.backgrounds[iteration - 1]
+        else:
+            bg = torch.rand((3), device="cuda") if opt.random_background else background
         
         # 调用渲染函数，得到渲染结果 render_pkg
         multiplier_args = {}
@@ -541,6 +553,7 @@ if __name__ == "__main__":
     parser.add_argument('--mono_depth_weight', type=float, default=0.0005, help="The rate of monodepth loss")
     parser.add_argument('--lambda_t_norm', type=float, default=0.0005)
     parser.add_argument('--mono_loss_type', type=str, default="mid")
+    parser.add_argument('--paired_camera_background', action='store_true')
     parser.add_argument('--cycle_window', action='store_true')
     parser.add_argument('--cycle_seed', type=int, default=0)
     parser.add_argument('--cycle_history', action='store_true')
