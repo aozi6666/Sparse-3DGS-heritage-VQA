@@ -1,0 +1,73 @@
+{
+  "fixed20/all": {
+    "n": 2700,
+    "correct": {
+      "base": 1771,
+      "old": 1770,
+      "new": 1771
+    },
+    "gains": 0,
+    "losses": 0
+  },
+  "fixed20/old714": {
+    "n": 714,
+    "correct": {
+      "base": 479,
+      "old": 478,
+      "new": 479
+    },
+    "gains": 0,
+    "losses": 0
+  },
+  "fixed20/new1986": {
+    "n": 1986,
+    "correct": {
+      "base": 1292,
+      "old": 1292,
+      "new": 1292
+    },
+    "gains": 0,
+    "losses": 0
+  },
+  "fixed20_srt/all": {
+    "n": 2700,
+    "correct": {
+      "base": 1978,
+      "old": 1976,
+      "new": 1978
+    },
+    "gains": 0,
+    "losses": 0
+  },
+  "fixed20_srt/old714": {
+    "n": 714,
+    "correct": {
+      "base": 536,
+      "old": 541,
+      "new": 536
+    },
+    "gains": 0,
+    "losses": 0
+  },
+  "fixed20_srt/new1986": {
+    "n": 1986,
+    "correct": {
+      "base": 1442,
+      "old": 1435,
+      "new": 1442
+    },
+    "gains": 0,
+    "losses": 0
+  },
+  "coverage": {
+    "candidate_questions": 18,
+    "candidate_checks": 40,
+    "verified_prompts": 3,
+    "abstain_multiple_frames": 1,
+    "verifier_responses": {
+      "UNKNOWN": 35,
+      "YES": 5
+    },
+    "new_qa_generations": 5
+  }
+}
