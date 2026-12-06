@@ -1,0 +1,29 @@
+{
+  "questions": 2700,
+  "calls": {
+    "fixed20": 2700,
+    "fixed20_ocr": 686,
+    "ocr_only": 69,
+    "question_only": 33
+  },
+  "paths": {
+    "empty": 2014,
+    "visual_agree_or_invalid": 617,
+    "text_disagrees": 36,
+    "no_text_change": 20,
+    "adopt": 13
+  },
+  "changed": 13,
+  "exact_matches": 2700,
+  "delta_pp_cluster_bootstrap_95": [
+    -0.037037037037037035,
+    0.4444444444444444
+  ],
+  "historic_lazy_text_seconds": {
+    "ocr_only": 7.945226684212685,
+    "question_only": 4.120538672432303
+  },
+  "historic_eager_text_seconds": 164.35771197080612,
+  "eager_population": "two text forwards per nonempty OCR prompt",
+  "policy_sha256": "677bdc5eef9ba1d47e076a01e2a47f527cee8f600cd2af25d1e04f92b28f5e22"
+}

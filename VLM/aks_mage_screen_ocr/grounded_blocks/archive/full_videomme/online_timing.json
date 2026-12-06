@@ -1,0 +1,26 @@
+{
+  "videos": 36,
+  "n": 108,
+  "codec_s": 1436.8828979525715,
+  "stages_s": {
+    "layout": 0.12584532983601093,
+    "render": 106.37658967636526,
+    "visual_base": 98.46082131005824,
+    "read_and_select_ocr": 642.224404964596,
+    "fixed20_ocr": 25.798771718516946,
+    "ocr_only": 0.11539627611637115
+  },
+  "online_wall_s_per_q": 21.389190877632547,
+  "frame_read_ocr_s": 641.6919438019395,
+  "frame_read_ocr_calls": 1199,
+  "shared_visual_path_s_per_q": 15.20227920619288,
+  "extra_text_s_per_q": 0.0010684840381145477,
+  "calls": {
+    "fixed20": 108,
+    "fixed20_ocr": 29,
+    "ocr_only": 1
+  },
+  "live_correct": 83,
+  "visual_correct": 83,
+  "disagreements_vs_frozen": []
+}

@@ -1,0 +1,42 @@
+{
+  "all": {
+    "n": 2700,
+    "accepted": 93,
+    "changed": 13,
+    "base": 1771,
+    "old": 1770,
+    "new": 1776,
+    "gains": 8,
+    "losses": 3
+  },
+  "old714": {
+    "n": 714,
+    "accepted": 23,
+    "changed": 4,
+    "base": 479,
+    "old": 478,
+    "new": 480,
+    "gains": 2,
+    "losses": 1
+  },
+  "new1986": {
+    "n": 1986,
+    "accepted": 70,
+    "changed": 9,
+    "base": 1292,
+    "old": 1292,
+    "new": 1296,
+    "gains": 6,
+    "losses": 2
+  },
+  "except_named": {
+    "n": 2691,
+    "accepted": 92,
+    "changed": 12,
+    "base": 1767,
+    "old": 1765,
+    "new": 1771,
+    "gains": 7,
+    "losses": 3
+  }
+}
