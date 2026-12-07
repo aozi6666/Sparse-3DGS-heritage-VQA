@@ -1,0 +1,145 @@
+[
+  {
+    "id": "0mEN5Jf2hU0_0",
+    "reason": "text_disagrees",
+    "pred": {
+      "codec": "C",
+      "fusion": "C",
+      "direct_ocr": "D",
+      "agreement": "C",
+      "adopt": "C"
+    },
+    "text_votes": {
+      "ocr_only": "C"
+    }
+  },
+  {
+    "id": "0mEN5Jf2hU0_1",
+    "reason": "text_disagrees",
+    "pred": {
+      "codec": "D",
+      "fusion": "D",
+      "direct_ocr": "C",
+      "agreement": "D",
+      "adopt": "D"
+    },
+    "text_votes": {
+      "ocr_only": "B"
+    }
+  },
+  {
+    "id": "IGmuaY1jB1w_0",
+    "reason": "text_disagrees",
+    "pred": {
+      "codec": "A",
+      "fusion": "D",
+      "direct_ocr": "C",
+      "agreement": "D",
+      "adopt": "D"
+    },
+    "text_votes": {
+      "ocr_only": "B"
+    }
+  },
+  {
+    "id": "J_ZmaKRpyoU_2",
+    "reason": "no_text_change",
+    "pred": {
+      "codec": "B",
+      "fusion": "B",
+      "direct_ocr": "A",
+      "agreement": "A",
+      "adopt": "B"
+    },
+    "text_votes": {
+      "ocr_only": "A",
+      "question_only": "A"
+    }
+  },
+  {
+    "id": "OAHsR02dUc0_1",
+    "reason": "no_text_change",
+    "pred": {
+      "codec": "B",
+      "fusion": "A",
+      "direct_ocr": "B",
+      "agreement": "B",
+      "adopt": "A"
+    },
+    "text_votes": {
+      "ocr_only": "B",
+      "question_only": "B"
+    }
+  },
+  {
+    "id": "WmrwQMFZLqI_1",
+    "reason": "text_disagrees",
+    "pred": {
+      "codec": "D",
+      "fusion": "C",
+      "direct_ocr": "B",
+      "agreement": "C",
+      "adopt": "C"
+    },
+    "text_votes": {
+      "ocr_only": "C"
+    }
+  },
+  {
+    "id": "_Y1pW77M3Pg_0",
+    "reason": "text_disagrees",
+    "pred": {
+      "codec": "B",
+      "fusion": "B",
+      "direct_ocr": "C",
+      "agreement": "B",
+      "adopt": "B"
+    },
+    "text_votes": {
+      "ocr_only": "A"
+    }
+  },
+  {
+    "id": "byaqQClCO-Y_0",
+    "reason": "text_disagrees",
+    "pred": {
+      "codec": "A",
+      "fusion": "C",
+      "direct_ocr": "A",
+      "agreement": "C",
+      "adopt": "C"
+    },
+    "text_votes": {
+      "ocr_only": "B"
+    }
+  },
+  {
+    "id": "tGiRbGGwRj8_1",
+    "reason": "text_disagrees",
+    "pred": {
+      "codec": "A",
+      "fusion": "D",
+      "direct_ocr": "A",
+      "agreement": "D",
+      "adopt": "D"
+    },
+    "text_votes": {
+      "ocr_only": "B"
+    }
+  },
+  {
+    "id": "to7vCdkLi4s_0",
+    "reason": "no_text_change",
+    "pred": {
+      "codec": "C",
+      "fusion": "C",
+      "direct_ocr": "B",
+      "agreement": "B",
+      "adopt": "C"
+    },
+    "text_votes": {
+      "ocr_only": "B",
+      "question_only": "B"
+    }
+  }
+]
