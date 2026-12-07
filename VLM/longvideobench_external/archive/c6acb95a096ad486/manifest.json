@@ -1,0 +1,1781 @@
+{
+  "cohort": "LongVideoBench val, frozen four-choice subset, no external SRT",
+  "sources": {
+    "longvideobench_external/runner.py": "9380988b2a7aa4267a79b61d8e12d433860764a20baf28895caa9a877506e578",
+    "longvideobench_external/run.sh": "958d185b07c01d580e5164125573d7f6a3d12953a8ae57d04ac14d4e5253f12c",
+    "longvideobench_external/ordinal_frames.py": "9b76186d3407d676bc3e55df61be460adec895539e569d3d960f805b0ecee9ca",
+    "longvideobench_external/audit_seek.py": "2419ff1dc0341b5b7fefde49f0a087576722b4a2a84e516e406d39cdf11befaa",
+    "ocr_question_fit/on_demand/audit/external_cohort.json": "b0f826975872d94b471d023850e6e3d3e3ac08485ffa1911abe532d8c2face49",
+    "datasets/LongVideoBench/manifest.json": "6dfde7236b3a55cc872244e1a5206c73a2b3e7beca1921b6ba078d123b732539",
+    "vendor/AKS/datasets/longvideobench/include_frame_idx.json": "33122a85561dd872c9bd2c7bc9124ed35e333029f85cd82a08120efe2fd23d7a",
+    "vendor/AKS/selected_frames/longvideobench/blip/longvideobench_32.json": "916700d3f8ac633182e8bf51dfe917e8e96317ff48013ec18406f1405fec96d9",
+    "vendor/AKS/outscores/longvideobench/blip/frames.json": "d7b866856da7580553c8b3bb3334c4147297258737bed051192315164963debd",
+    "vendor/AKS/outscores/longvideobench/blip/scores.json": "1abb68f9f371d5891050023a0250ed583457141c79fd3c9b37c9fdc3edb57475",
+    "ocr_question_fit/on_demand/policy.py": "677bdc5eef9ba1d47e076a01e2a47f527cee8f600cd2af25d1e04f92b28f5e22",
+    "videomme_full/engine.py": "e9e8412985d4708f9afc1ee921ca698495e58cbb709a8596f3f88eab9dfc5e3c",
+    "videomme_full/protocol.py": "3bbc72ca11382f81400fb2d856c85ee2ad9929169d4add965aa0c075de043583",
+    "aks_mage_budget_final/render.py": "cc994910c6d74ef6f16949c99287f73db34a132cb7f0d52c3b540f58a2c21de3",
+    "aks_mage_budget_final/sampling.py": "91f5e466ccae7ed9277368927cf30c6894d94aa3d814c11539230826d4ca1d64",
+    "mage_vl/practical/practical_common.py": "8b618a0f672e39b2c1b91dead00704792e3a1e311c3764b7e2eb49cfe5805d63",
+    "mage_vl/practical/subtitle_common.py": "f365238d5b4e28ca152c2394a1ff2171e7895dba3dc035c40dc1c24bcce8f852",
+    "aks_mage_screen_ocr/grounded_blocks/blocks.py": "05a1c0f80798b7e9d3f3828e366c856327ea71e1206be648acf5b8129a68dc8e",
+    "aks_mage_screen_ocr/experiment.py": "0930c1614f56949a23b7a67f139ccee1bf71b89aff8ac7a9fecd298ab48db71f",
+    "mage_vl/models/codec_video_processing_mage_vl.py": "f3bff7fe00f84a91d542e08561d5d819dd6a4b4192cf075858eb8c495f9e0b02",
+    "mage_vl/models/configuration_mage_vl.py": "7e3da0c90726ef33da4f0362b3c71dc28650003f1cc11e061d3e99404a8bfed8",
+    "mage_vl/models/inference.py": "b70b06ef25073f3178c156859da658c61e26dc8d1baad2f56a9c37acbfa7f12b",
+    "mage_vl/models/modeling_mage_vl.py": "3fe8bb1e40fa38db4ae08da097ee1238aa4258c4d454e66fe93a44d08ab641ec",
+    "mage_vl/models/processing_mage_vl.py": "2649113685f95754a1862f7c9e3c02fd6845c32610c68f8a6de418f62f6ebba5",
+    "mage_vl/models/streammind_gate.py": "5d9a9d7525aeecc0360ffd43f891ce9d2220297df5092a293a98e2fd31e9d99d",
+    "mage_vl/models/video_processing_mage_vl.py": "67f28ea772c260b131983e8a90ad15948134a1baa769bfe6adbf0dd383541acb",
+    "mage_vl/models/added_tokens.json": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+    "mage_vl/models/config.json": "fd4621212569e893ce2caa110431fde73f3cc1a1d92e1b8320bb4e0cfbcad34a",
+    "mage_vl/models/generation_config.json": "8b9afb365eaab1c8fc2395f618067ee2307b9821e207f12c5c52cf371a14b0e0",
+    "mage_vl/models/model.safetensors.index.json": "2cad26f4364750d9b0551dff11e776837b9ef822fe29e068f68d935a8e65cc54",
+    "mage_vl/models/preprocessor_config.json": "86401f541a46dee7689e84444b87cfa556e1575f1994a446582dc58d919cc69e",
+    "mage_vl/models/special_tokens_map.json": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+    "mage_vl/models/tokenizer.json": "ba0c439f7be467bf47d12a7e6f9adc6116201056fc60c67f431c679b7c16afc8",
+    "mage_vl/models/tokenizer_config.json": "f64d944a98d2d9901581be7a5f36b626ff2dc0d5b7d5dedb412412ca39606df0",
+    "mage_vl/models/video_preprocessor_config.json": "9d8345e0c7be09da56d8ea535fa6a5fa1a35728ccec9e7dbffa030ba34ce4a72",
+    "mage_vl/models/vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+    "mage_vl/models/chat_template.jinja": "a0bc6f6fc7a29a80017a433e8f03a1cc1236e838a944a2d034295a60c4f2fddb",
+    "aks_mage_screen_ocr/runtime/rapidocr_onnxruntime/models/ch_PP-OCRv4_det_infer.onnx": "d2a7720d45a54257208b1e13e36a8479894cb74155a5efe29462512d42f49da9",
+    "aks_mage_screen_ocr/runtime/rapidocr_onnxruntime/models/ch_PP-OCRv4_rec_infer.onnx": "48fc40f24f6d2a207a2b1091d3437eb3cc3eb6b676dc3ef9c37384005483683b",
+    "aks_mage_screen_ocr/runtime/rapidocr_onnxruntime/models/ch_ppocr_mobile_v2.0_cls_infer.onnx": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c"
+  },
+  "media": {
+    "86CxyhFV9MI": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/86CxyhFV9MI.mp4",
+      "count": 5699,
+      "fps": 29.97002997002997,
+      "bytes": 36859936,
+      "mtime_ns": 1796598918000000000
+    },
+    "9PD3ciudpIE": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/9PD3ciudpIE.mp4",
+      "count": 11698,
+      "fps": 25.0,
+      "bytes": 99806645,
+      "mtime_ns": 1796598925000000000
+    },
+    "5qMcDQd17Y4": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/5qMcDQd17Y4.mp4",
+      "count": 14616,
+      "fps": 25.0,
+      "bytes": 67546645,
+      "mtime_ns": 1796598896000000000
+    },
+    "7F9IrtSHmc0": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/7F9IrtSHmc0.mp4",
+      "count": 12667,
+      "fps": 29.97002997002997,
+      "bytes": 25862074,
+      "mtime_ns": 1796598916000000000
+    },
+    "wxWo44MoCTI": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/wxWo44MoCTI.mp4",
+      "count": 9221,
+      "fps": 23.976023976023978,
+      "bytes": 55822456,
+      "mtime_ns": 1796599127000000000
+    },
+    "KIf2fGmluhY": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/KIf2fGmluhY.mp4",
+      "count": 15240,
+      "fps": 30.0,
+      "bytes": 6528856,
+      "mtime_ns": 1796598966000000000
+    },
+    "tGiRbGGwRj8": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/tGiRbGGwRj8.mp4",
+      "count": 5357,
+      "fps": 23.976023976023978,
+      "bytes": 13434008,
+      "mtime_ns": 1796599113000000000
+    },
+    "ixlQX7lV8dc": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/ixlQX7lV8dc.mp4",
+      "count": 17684,
+      "fps": 29.97002997002997,
+      "bytes": 47477254,
+      "mtime_ns": 1796599078000000000
+    },
+    "AnLMDMzO4QY": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/AnLMDMzO4QY.mp4",
+      "count": 6277,
+      "fps": 23.976023976023978,
+      "bytes": 16317512,
+      "mtime_ns": 1796598926000000000
+    },
+    "marOr6mJefE": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/marOr6mJefE.mp4",
+      "count": 8823,
+      "fps": 23.976023976023978,
+      "bytes": 54379858,
+      "mtime_ns": 1796599089000000000
+    },
+    "LHXS0QR1ThA": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/LHXS0QR1ThA.mp4",
+      "count": 14520,
+      "fps": 30.0,
+      "bytes": 5613302,
+      "mtime_ns": 1796598966000000000
+    },
+    "qjY9kmveQAk": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/qjY9kmveQAk.mp4",
+      "count": 17679,
+      "fps": 29.97002997002997,
+      "bytes": 30019392,
+      "mtime_ns": 1796599111000000000
+    },
+    "QHS9ZZBdK-g": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/QHS9ZZBdK-g.mp4",
+      "count": 11250,
+      "fps": 30.0,
+      "bytes": 17021816,
+      "mtime_ns": 1796598999000000000
+    },
+    "h0OHi9uAcBo": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/h0OHi9uAcBo.mp4",
+      "count": 6741,
+      "fps": 29.97002997002997,
+      "bytes": 10886365,
+      "mtime_ns": 1796599066000000000
+    },
+    "tPQf5sB03ZE": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/tPQf5sB03ZE.mp4",
+      "count": 6061,
+      "fps": 29.97002997002997,
+      "bytes": 30226051,
+      "mtime_ns": 1796599115000000000
+    },
+    "PzUxuZ-KGsU": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/PzUxuZ-KGsU.mp4",
+      "count": 7364,
+      "fps": 30.0,
+      "bytes": 39004492,
+      "mtime_ns": 1796598997000000000
+    },
+    "c6fuIEzOZ2E": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/c6fuIEzOZ2E.mp4",
+      "count": 13934,
+      "fps": 29.97002997002997,
+      "bytes": 78894568,
+      "mtime_ns": 1796599057000000000
+    },
+    "0mEN5Jf2hU0": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/0mEN5Jf2hU0.mp4",
+      "count": 5263,
+      "fps": 23.976023976023978,
+      "bytes": 15848519,
+      "mtime_ns": 1796598852000000000
+    },
+    "ZoUsR8t8IxE": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/ZoUsR8t8IxE.mp4",
+      "count": 9863,
+      "fps": 25.0,
+      "bytes": 49255266,
+      "mtime_ns": 1796599041000000000
+    },
+    "22iOyzE8Ec0": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/22iOyzE8Ec0.mp4",
+      "count": 5559,
+      "fps": 23.976023976023978,
+      "bytes": 27693710,
+      "mtime_ns": 1796598863000000000
+    },
+    "JwoBdRC2fzE": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/JwoBdRC2fzE.mp4",
+      "count": 12112,
+      "fps": 24.0,
+      "bytes": 26111147,
+      "mtime_ns": 1796598963000000000
+    },
+    "qYnloYaeQA8": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/qYnloYaeQA8.mp4",
+      "count": 9783,
+      "fps": 23.976023976023978,
+      "bytes": 57348649,
+      "mtime_ns": 1796599109000000000
+    },
+    "Oht0i1DACcA": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/Oht0i1DACcA.mp4",
+      "count": 7160,
+      "fps": 29.97,
+      "bytes": 60935890,
+      "mtime_ns": 1796598990000000000
+    },
+    "zda-T6wrEhs": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/zda-T6wrEhs.mp4",
+      "count": 12167,
+      "fps": 23.976023976023978,
+      "bytes": 18830226,
+      "mtime_ns": 1796599143000000000
+    },
+    "-kaF6SnSEo8": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/-kaF6SnSEo8.mp4",
+      "count": 11663,
+      "fps": 23.976023976023978,
+      "bytes": 25046683,
+      "mtime_ns": 1796598853000000000
+    },
+    "P0BSTjziVys": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/P0BSTjziVys.mp4",
+      "count": 5745,
+      "fps": 23.976023976023978,
+      "bytes": 8513461,
+      "mtime_ns": 1796598989000000000
+    },
+    "JASFwBtUK40": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/JASFwBtUK40.mp4",
+      "count": 4593,
+      "fps": 23.976023976023978,
+      "bytes": 14242192,
+      "mtime_ns": 1796598957000000000
+    },
+    "athabNMGceo": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/athabNMGceo.mp4",
+      "count": 11449,
+      "fps": 23.976023976023978,
+      "bytes": 29185206,
+      "mtime_ns": 1796599046000000000
+    },
+    "iJgh2dnudIU": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/iJgh2dnudIU.mp4",
+      "count": 8374,
+      "fps": 23.976023976023978,
+      "bytes": 21062710,
+      "mtime_ns": 1796599074000000000
+    },
+    "ze66pbJYr18": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/ze66pbJYr18.mp4",
+      "count": 11658,
+      "fps": 29.97002997002997,
+      "bytes": 51759966,
+      "mtime_ns": 1796599150000000000
+    },
+    "AjF13uKVQa0": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/AjF13uKVQa0.mp4",
+      "count": 14475,
+      "fps": 25.0,
+      "bytes": 14482323,
+      "mtime_ns": 1796598928000000000
+    },
+    "X29dPzJIMbA": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/X29dPzJIMbA.mp4",
+      "count": 6272,
+      "fps": 29.97002997002997,
+      "bytes": 28314585,
+      "mtime_ns": 1796599022000000000
+    },
+    "WM78_KqcrSY": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/WM78_KqcrSY.mp4",
+      "count": 14707,
+      "fps": 30.0,
+      "bytes": 8537336,
+      "mtime_ns": 1796599016000000000
+    },
+    "F8Ma1qs0Rkg": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/F8Ma1qs0Rkg.mp4",
+      "count": 12361,
+      "fps": 25.0,
+      "bytes": 111518739,
+      "mtime_ns": 1796598946000000000
+    },
+    "AYMdAVxALP4": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/AYMdAVxALP4.mp4",
+      "count": 11368,
+      "fps": 29.97,
+      "bytes": 61646821,
+      "mtime_ns": 1796598929000000000
+    },
+    "cc0T2vtuJtc": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/cc0T2vtuJtc.mp4",
+      "count": 7402,
+      "fps": 30.0,
+      "bytes": 45554584,
+      "mtime_ns": 1796599057000000000
+    },
+    "WmrwQMFZLqI": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/WmrwQMFZLqI.mp4",
+      "count": 12103,
+      "fps": 23.976023976023978,
+      "bytes": 27114228,
+      "mtime_ns": 1796599021000000000
+    },
+    "6Lb1PyJxVQM": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/6Lb1PyJxVQM.mp4",
+      "count": 9467,
+      "fps": 23.976023976023978,
+      "bytes": 103904705,
+      "mtime_ns": 1796598905000000000
+    },
+    "BtaVRhoLpC0": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/BtaVRhoLpC0.mp4",
+      "count": 4754,
+      "fps": 25.0,
+      "bytes": 9351023,
+      "mtime_ns": 1796598930000000000
+    },
+    "ozpGTw6DrXs": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/ozpGTw6DrXs.mp4",
+      "count": 14841,
+      "fps": 29.97002997002997,
+      "bytes": 47289785,
+      "mtime_ns": 1796599106000000000
+    },
+    "XR3Ov2nQ39s": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/XR3Ov2nQ39s.mp4",
+      "count": 17749,
+      "fps": 30.0,
+      "bytes": 141707816,
+      "mtime_ns": 1796599034000000000
+    },
+    "z6HTO2SOxUc": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/z6HTO2SOxUc.mp4",
+      "count": 6647,
+      "fps": 23.976023976023978,
+      "bytes": 15880227,
+      "mtime_ns": 1796599136000000000
+    },
+    "Jaw7eWzgWr0": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/Jaw7eWzgWr0.mp4",
+      "count": 5960,
+      "fps": 23.976023976023978,
+      "bytes": 35098503,
+      "mtime_ns": 1796598962000000000
+    },
+    "9m4wi5gPdHg": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/9m4wi5gPdHg.mp4",
+      "count": 7256,
+      "fps": 24.0,
+      "bytes": 18967573,
+      "mtime_ns": 1796598922000000000
+    },
+    "a_8G0PzVFbc": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/a_8G0PzVFbc.mp4",
+      "count": 12779,
+      "fps": 23.976023976023978,
+      "bytes": 34543108,
+      "mtime_ns": 1796599045000000000
+    },
+    "zTeDF7mQ88A": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/zTeDF7mQ88A.mp4",
+      "count": 8118,
+      "fps": 30.0,
+      "bytes": 23969591,
+      "mtime_ns": 1796599140000000000
+    },
+    "4QSmRYQBfN4": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/4QSmRYQBfN4.mp4",
+      "count": 408,
+      "fps": 23.98,
+      "bytes": 1269150,
+      "mtime_ns": 1796598868000000000
+    },
+    "RQOdl64DtdI": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/RQOdl64DtdI.mp4",
+      "count": 1248,
+      "fps": 24.0,
+      "bytes": 7116034,
+      "mtime_ns": 1796599000000000000
+    },
+    "vix2_R79-l4": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/vix2_R79-l4.mp4",
+      "count": 550,
+      "fps": 25.0,
+      "bytes": 2297654,
+      "mtime_ns": 1796599119000000000
+    },
+    "gyV6EqgiPNg": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/gyV6EqgiPNg.mp4",
+      "count": 1150,
+      "fps": 25.0,
+      "bytes": 9553481,
+      "mtime_ns": 1796599066000000000
+    },
+    "hznvV2bBkX4": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/hznvV2bBkX4.mp4",
+      "count": 1176,
+      "fps": 23.98,
+      "bytes": 7083311,
+      "mtime_ns": 1796599069000000000
+    },
+    "GZc0P3Apfx4": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/GZc0P3Apfx4.mp4",
+      "count": 1470,
+      "fps": 29.97,
+      "bytes": 5624388,
+      "mtime_ns": 1796598950000000000
+    },
+    "HWyDOQrYtCk": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/HWyDOQrYtCk.mp4",
+      "count": 1170,
+      "fps": 30.0,
+      "bytes": 6022038,
+      "mtime_ns": 1796598954000000000
+    },
+    "lNReCCShKJQ": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/lNReCCShKJQ.mp4",
+      "count": 550,
+      "fps": 25.0,
+      "bytes": 2178033,
+      "mtime_ns": 1796599081000000000
+    },
+    "DxxVla1CRvU": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/DxxVla1CRvU.mp4",
+      "count": 449,
+      "fps": 29.97,
+      "bytes": 2488203,
+      "mtime_ns": 1796598933000000000
+    },
+    "SAkgZJllNzw": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/SAkgZJllNzw.mp4",
+      "count": 1408,
+      "fps": 29.97,
+      "bytes": 1346647,
+      "mtime_ns": 1796598999000000000
+    },
+    "ixAU3l0sX_o": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/ixAU3l0sX_o.mp4",
+      "count": 984,
+      "fps": 23.98,
+      "bytes": 5004373,
+      "mtime_ns": 1796599076000000000
+    },
+    "Owmy5Vu3BnA": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/Owmy5Vu3BnA.mp4",
+      "count": 690,
+      "fps": 29.97,
+      "bytes": 2511394,
+      "mtime_ns": 1796598986000000000
+    },
+    "XAAqKoQM8Qc": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/XAAqKoQM8Qc.mp4",
+      "count": 600,
+      "fps": 24.0,
+      "bytes": 1278995,
+      "mtime_ns": 1796599024000000000
+    },
+    "GwcXYTX2GmA": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/GwcXYTX2GmA.mp4",
+      "count": 744,
+      "fps": 23.98,
+      "bytes": 1428483,
+      "mtime_ns": 1796598951000000000
+    },
+    "LQ-mwO30_68": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/LQ-mwO30_68.mp4",
+      "count": 780,
+      "fps": 30.0,
+      "bytes": 1575929,
+      "mtime_ns": 1796598967000000000
+    },
+    "StLBHguzO8s": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/StLBHguzO8s.mp4",
+      "count": 1128,
+      "fps": 23.98,
+      "bytes": 11045459,
+      "mtime_ns": 1796599002000000000
+    },
+    "-iCLYpeghJs": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/-iCLYpeghJs.mp4",
+      "count": 1007,
+      "fps": 23.98,
+      "bytes": 5123783,
+      "mtime_ns": 1796598853000000000
+    },
+    "oKX6y9-zTfI": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/oKX6y9-zTfI.mp4",
+      "count": 600,
+      "fps": 30.0,
+      "bytes": 1794011,
+      "mtime_ns": 1796599101000000000
+    },
+    "ie9NxdgNe0g": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/ie9NxdgNe0g.mp4",
+      "count": 875,
+      "fps": 25.0,
+      "bytes": 3728628,
+      "mtime_ns": 1796599074000000000
+    },
+    "luRqMb5qfhM": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/luRqMb5qfhM.mp4",
+      "count": 900,
+      "fps": 25.0,
+      "bytes": 7249143,
+      "mtime_ns": 1796599082000000000
+    },
+    "8ew0d0JmsfA": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/8ew0d0JmsfA.mp4",
+      "count": 936,
+      "fps": 24.0,
+      "bytes": 3836999,
+      "mtime_ns": 1796598920000000000
+    },
+    "aCPNlZ7bvRc": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/aCPNlZ7bvRc.mp4",
+      "count": 912,
+      "fps": 24.0,
+      "bytes": 3575705,
+      "mtime_ns": 1796599043000000000
+    },
+    "mYotOV3Q51g": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/mYotOV3Q51g.mp4",
+      "count": 1079,
+      "fps": 23.98,
+      "bytes": 7177903,
+      "mtime_ns": 1796599087000000000
+    },
+    "tYqDvtknII4": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/tYqDvtknII4.mp4",
+      "count": 1438,
+      "fps": 29.97,
+      "bytes": 897367,
+      "mtime_ns": 1796599113000000000
+    },
+    "e-EtQHH4aWE": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/e-EtQHH4aWE.mp4",
+      "count": 552,
+      "fps": 24.0,
+      "bytes": 1273931,
+      "mtime_ns": 1796599055000000000
+    },
+    "Jim_NG0PYpc": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/Jim_NG0PYpc.mp4",
+      "count": 1055,
+      "fps": 23.98,
+      "bytes": 7012477,
+      "mtime_ns": 1796598961000000000
+    },
+    "3t_Knk7FWT8": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/3t_Knk7FWT8.mp4",
+      "count": 375,
+      "fps": 25.0,
+      "bytes": 1400461,
+      "mtime_ns": 1796598868000000000
+    },
+    "DX-mYMYf8jI": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/DX-mYMYf8jI.mp4",
+      "count": 1368,
+      "fps": 23.98,
+      "bytes": 6095838,
+      "mtime_ns": 1796598934000000000
+    },
+    "nvG2YMWiwqU": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/nvG2YMWiwqU.mp4",
+      "count": 1415,
+      "fps": 23.98,
+      "bytes": 6805044,
+      "mtime_ns": 1796599096000000000
+    },
+    "TXiX3NO5f5w": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/TXiX3NO5f5w.mp4",
+      "count": 1062,
+      "fps": 29.5,
+      "bytes": 13161310,
+      "mtime_ns": 1796599006000000000
+    },
+    "oO8OJZFZT9s": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/oO8OJZFZT9s.mp4",
+      "count": 815,
+      "fps": 23.98,
+      "bytes": 9085428,
+      "mtime_ns": 1796599104000000000
+    },
+    "wGWbI3BHVM8": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/wGWbI3BHVM8.mp4",
+      "count": 888,
+      "fps": 24.0,
+      "bytes": 3053589,
+      "mtime_ns": 1796599122000000000
+    },
+    "_1kZe-2kiuQ": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/_1kZe-2kiuQ.mp4",
+      "count": 1392,
+      "fps": 23.98,
+      "bytes": 5285730,
+      "mtime_ns": 1796599038000000000
+    },
+    "TynnVVRNZGs": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/TynnVVRNZGs.mp4",
+      "count": 1138,
+      "fps": 29.97,
+      "bytes": 5487075,
+      "mtime_ns": 1796599006000000000
+    },
+    "fLn06p2HtAc": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/fLn06p2HtAc.mp4",
+      "count": 1392,
+      "fps": 24.0,
+      "bytes": 3982580,
+      "mtime_ns": 1796599060000000000
+    },
+    "nBWB-h68E4k": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/nBWB-h68E4k.mp4",
+      "count": 1475,
+      "fps": 25.0,
+      "bytes": 7809428,
+      "mtime_ns": 1796599092000000000
+    },
+    "vP-fQu22bng": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/vP-fQu22bng.mp4",
+      "count": 800,
+      "fps": 25.0,
+      "bytes": 3501928,
+      "mtime_ns": 1796599118000000000
+    },
+    "byaqQClCO-Y": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/byaqQClCO-Y.mp4",
+      "count": 1080,
+      "fps": 30.0,
+      "bytes": 5430541,
+      "mtime_ns": 1796599052000000000
+    },
+    "yU9fGAEcxJY": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/yU9fGAEcxJY.mp4",
+      "count": 1318,
+      "fps": 23.98,
+      "bytes": 8640161,
+      "mtime_ns": 1796599128000000000
+    },
+    "m1mGerQhdHA": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/m1mGerQhdHA.mp4",
+      "count": 990,
+      "fps": 30.0,
+      "bytes": 4779013,
+      "mtime_ns": 1796599083000000000
+    },
+    "oiBhGhROP5o": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/oiBhGhROP5o.mp4",
+      "count": 450,
+      "fps": 30.0,
+      "bytes": 416299,
+      "mtime_ns": 1796599103000000000
+    },
+    "SYqEMs0EYoI": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/SYqEMs0EYoI.mp4",
+      "count": 1410,
+      "fps": 30.0,
+      "bytes": 8824756,
+      "mtime_ns": 1796599002000000000
+    },
+    "Z9JSvDVMSm0": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/Z9JSvDVMSm0.mp4",
+      "count": 700,
+      "fps": 25.0,
+      "bytes": 874932,
+      "mtime_ns": 1796599028000000000
+    },
+    "3b_v1KO_U8A": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/3b_v1KO_U8A.mp4",
+      "count": 1619,
+      "fps": 29.97,
+      "bytes": 1104458,
+      "mtime_ns": 1796598868000000000
+    },
+    "kMryvefpcF8": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/kMryvefpcF8.mp4",
+      "count": 768,
+      "fps": 24.0,
+      "bytes": 6344812,
+      "mtime_ns": 1796599077000000000
+    },
+    "NIxyQQfuVoc": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/NIxyQQfuVoc.mp4",
+      "count": 1079,
+      "fps": 23.98,
+      "bytes": 2445875,
+      "mtime_ns": 1796598974000000000
+    },
+    "HvSEKzpSdzw": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/HvSEKzpSdzw.mp4",
+      "count": 912,
+      "fps": 23.98,
+      "bytes": 3127341,
+      "mtime_ns": 1796598956000000000
+    },
+    "tCnelzIAHA0": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/tCnelzIAHA0.mp4",
+      "count": 749,
+      "fps": 29.97,
+      "bytes": 3825819,
+      "mtime_ns": 1796599111000000000
+    },
+    "7Q8d8Vvk6oo": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/7Q8d8Vvk6oo.mp4",
+      "count": 1079,
+      "fps": 23.98,
+      "bytes": 2953421,
+      "mtime_ns": 1796598917000000000
+    },
+    "i8TJ7RgimNM": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/i8TJ7RgimNM.mp4",
+      "count": 792,
+      "fps": 23.98,
+      "bytes": 4227761,
+      "mtime_ns": 1796599069000000000
+    },
+    "m7sL8LuMD8Q": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/m7sL8LuMD8Q.mp4",
+      "count": 384,
+      "fps": 23.98,
+      "bytes": 1536624,
+      "mtime_ns": 1796599083000000000
+    },
+    "FH1L2Dq6964": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/FH1L2Dq6964.mp4",
+      "count": 193,
+      "fps": 23.98,
+      "bytes": 1171384,
+      "mtime_ns": 1796598936000000000
+    },
+    "npLd4WTSQsM": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/npLd4WTSQsM.mp4",
+      "count": 420,
+      "fps": 30.0,
+      "bytes": 4625619,
+      "mtime_ns": 1796599095000000000
+    },
+    "59iv6EYWNn8": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/59iv6EYWNn8.mp4",
+      "count": 225,
+      "fps": 25.0,
+      "bytes": 440538,
+      "mtime_ns": 1796598868000000000
+    },
+    "PS0gXPNBZy8": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/PS0gXPNBZy8.mp4",
+      "count": 216,
+      "fps": 23.98,
+      "bytes": 960304,
+      "mtime_ns": 1796598993000000000
+    },
+    "l3vxOGgAM2g": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/l3vxOGgAM2g.mp4",
+      "count": 241,
+      "fps": 29.97,
+      "bytes": 3707635,
+      "mtime_ns": 1796599080000000000
+    },
+    "ZfapKqwklG4": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/ZfapKqwklG4.mp4",
+      "count": 312,
+      "fps": 24.0,
+      "bytes": 760978,
+      "mtime_ns": 1796599034000000000
+    },
+    "SH7Unhifaj0": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/SH7Unhifaj0.mp4",
+      "count": 419,
+      "fps": 29.97,
+      "bytes": 2224094,
+      "mtime_ns": 1796599001000000000
+    },
+    "Msz128EJeWE": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/Msz128EJeWE.mp4",
+      "count": 264,
+      "fps": 23.98,
+      "bytes": 1033994,
+      "mtime_ns": 1796598971000000000
+    },
+    "6Z7AAcD8rbo": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/6Z7AAcD8rbo.mp4",
+      "count": 312,
+      "fps": 23.98,
+      "bytes": 3129473,
+      "mtime_ns": 1796598883000000000
+    },
+    "9aWPbYosJUw": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/9aWPbYosJUw.mp4",
+      "count": 300,
+      "fps": 25.0,
+      "bytes": 1935351,
+      "mtime_ns": 1796598921000000000
+    },
+    "JuthlQ2Zo38": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/JuthlQ2Zo38.mp4",
+      "count": 325,
+      "fps": 25.0,
+      "bytes": 2072617,
+      "mtime_ns": 1796598961000000000
+    },
+    "iHzypa15yRA": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/iHzypa15yRA.mp4",
+      "count": 325,
+      "fps": 25.0,
+      "bytes": 1132423,
+      "mtime_ns": 1796599072000000000
+    },
+    "Scne0ls23MA": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/Scne0ls23MA.mp4",
+      "count": 270,
+      "fps": 30.0,
+      "bytes": 1065861,
+      "mtime_ns": 1796599001000000000
+    },
+    "WLl3SeraTV0": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/WLl3SeraTV0.mp4",
+      "count": 264,
+      "fps": 23.98,
+      "bytes": 1104029,
+      "mtime_ns": 1796599015000000000
+    },
+    "kbRtl58u_kk": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/kbRtl58u_kk.mp4",
+      "count": 240,
+      "fps": 29.97,
+      "bytes": 1108317,
+      "mtime_ns": 1796599080000000000
+    },
+    "pZ-9hGQNHuA": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/pZ-9hGQNHuA.mp4",
+      "count": 288,
+      "fps": 23.98,
+      "bytes": 1345636,
+      "mtime_ns": 1796599104000000000
+    },
+    "GZFL58_pXPg": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/GZFL58_pXPg.mp4",
+      "count": 192,
+      "fps": 23.98,
+      "bytes": 453862,
+      "mtime_ns": 1796598948000000000
+    },
+    "F2i-LchFVCU": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/F2i-LchFVCU.mp4",
+      "count": 419,
+      "fps": 29.97,
+      "bytes": 1150239,
+      "mtime_ns": 1796598936000000000
+    },
+    "FOMS_yqdN1o": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/FOMS_yqdN1o.mp4",
+      "count": 240,
+      "fps": 23.98,
+      "bytes": 1393525,
+      "mtime_ns": 1796598941000000000
+    },
+    "YvM4rzSxX1U": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/YvM4rzSxX1U.mp4",
+      "count": 420,
+      "fps": 30.0,
+      "bytes": 530752,
+      "mtime_ns": 1796599027000000000
+    },
+    "M5Umm-ltnao": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/M5Umm-ltnao.mp4",
+      "count": 390,
+      "fps": 29.97,
+      "bytes": 2543891,
+      "mtime_ns": 1796598971000000000
+    },
+    "_kQXNFG664Y": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/_kQXNFG664Y.mp4",
+      "count": 200,
+      "fps": 25.0,
+      "bytes": 949044,
+      "mtime_ns": 1796599041000000000
+    },
+    "h2RbVVz3NZc": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/h2RbVVz3NZc.mp4",
+      "count": 390,
+      "fps": 29.97,
+      "bytes": 1820243,
+      "mtime_ns": 1796599066000000000
+    },
+    "UbgwG8fcIu0": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/UbgwG8fcIu0.mp4",
+      "count": 225,
+      "fps": 25.0,
+      "bytes": 1653323,
+      "mtime_ns": 1796599009000000000
+    },
+    "GAoK4XjssrM": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/GAoK4XjssrM.mp4",
+      "count": 271,
+      "fps": 29.97,
+      "bytes": 709999,
+      "mtime_ns": 1796598939000000000
+    },
+    "jbPR2SJuFHg": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/jbPR2SJuFHg.mp4",
+      "count": 217,
+      "fps": 23.98,
+      "bytes": 1778384,
+      "mtime_ns": 1796599077000000000
+    },
+    "XvJqVKi8i_I": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/XvJqVKi8i_I.mp4",
+      "count": 288,
+      "fps": 23.98,
+      "bytes": 2958005,
+      "mtime_ns": 1796599025000000000
+    },
+    "PE32sjfN-uM": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/PE32sjfN-uM.mp4",
+      "count": 225,
+      "fps": 25.0,
+      "bytes": 975148,
+      "mtime_ns": 1796598989000000000
+    },
+    "2F7d7aUCmUU": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/2F7d7aUCmUU.mp4",
+      "count": 192,
+      "fps": 23.98,
+      "bytes": 2538526,
+      "mtime_ns": 1796598863000000000
+    },
+    "mB7NW91REF4": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/mB7NW91REF4.mp4",
+      "count": 419,
+      "fps": 29.97,
+      "bytes": 4542668,
+      "mtime_ns": 1796599083000000000
+    },
+    "UM0VOrAtnPA": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/UM0VOrAtnPA.mp4",
+      "count": 193,
+      "fps": 23.98,
+      "bytes": 783568,
+      "mtime_ns": 1796599007000000000
+    },
+    "BkCbbFn21LY": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/BkCbbFn21LY.mp4",
+      "count": 330,
+      "fps": 30.0,
+      "bytes": 3626334,
+      "mtime_ns": 1796598928000000000
+    },
+    "H7gnsO4UZmU": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/H7gnsO4UZmU.mp4",
+      "count": 390,
+      "fps": 30.0,
+      "bytes": 2668523,
+      "mtime_ns": 1796598953000000000
+    },
+    "W8w09l_mmT4": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/W8w09l_mmT4.mp4",
+      "count": 217,
+      "fps": 23.98,
+      "bytes": 640980,
+      "mtime_ns": 1796599012000000000
+    },
+    "7PqVVjEW0LM": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/7PqVVjEW0LM.mp4",
+      "count": 240,
+      "fps": 23.98,
+      "bytes": 1633788,
+      "mtime_ns": 1796598916000000000
+    },
+    "NS2V_OHYkvA": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/NS2V_OHYkvA.mp4",
+      "count": 271,
+      "fps": 29.97,
+      "bytes": 2184027,
+      "mtime_ns": 1796598974000000000
+    },
+    "iDFDxwPTjeU": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/iDFDxwPTjeU.mp4",
+      "count": 325,
+      "fps": 25.0,
+      "bytes": 1609052,
+      "mtime_ns": 1796599071000000000
+    },
+    "18rZLZqg6C8": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/18rZLZqg6C8.mp4",
+      "count": 192,
+      "fps": 24.0,
+      "bytes": 854265,
+      "mtime_ns": 1796598856000000000
+    },
+    "AU0UJVNZMvA": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/AU0UJVNZMvA.mp4",
+      "count": 350,
+      "fps": 25.0,
+      "bytes": 1833419,
+      "mtime_ns": 1796598923000000000
+    },
+    "u-vYvqxHejY": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/u-vYvqxHejY.mp4",
+      "count": 192,
+      "fps": 23.98,
+      "bytes": 562906,
+      "mtime_ns": 1796599116000000000
+    },
+    "KFqlW0APKRA": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/KFqlW0APKRA.mp4",
+      "count": 337,
+      "fps": 23.98,
+      "bytes": 4778807,
+      "mtime_ns": 1796598965000000000
+    },
+    "Ge5SjsgaA4o": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/Ge5SjsgaA4o.mp4",
+      "count": 193,
+      "fps": 23.98,
+      "bytes": 946150,
+      "mtime_ns": 1796598950000000000
+    },
+    "tygk9-aneC4": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/tygk9-aneC4.mp4",
+      "count": 421,
+      "fps": 29.97,
+      "bytes": 538896,
+      "mtime_ns": 1796599116000000000
+    },
+    "CFm3bc9gqYE": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/CFm3bc9gqYE.mp4",
+      "count": 216,
+      "fps": 24.0,
+      "bytes": 836980,
+      "mtime_ns": 1796598930000000000
+    },
+    "QpDL3mopnWM": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/QpDL3mopnWM.mp4",
+      "count": 337,
+      "fps": 23.98,
+      "bytes": 1514159,
+      "mtime_ns": 1796598999000000000
+    },
+    "9yQV0t5meo4": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/9yQV0t5meo4.mp4",
+      "count": 271,
+      "fps": 29.97,
+      "bytes": 2657767,
+      "mtime_ns": 1796598923000000000
+    },
+    "8urCPp_yhWs": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/8urCPp_yhWs.mp4",
+      "count": 270,
+      "fps": 30.0,
+      "bytes": 1387985,
+      "mtime_ns": 1796598920000000000
+    },
+    "Lf7uW4xK2bc": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/Lf7uW4xK2bc.mp4",
+      "count": 192,
+      "fps": 23.98,
+      "bytes": 1185276,
+      "mtime_ns": 1796598968000000000
+    },
+    "Lk9ZihSgjdo": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/Lk9ZihSgjdo.mp4",
+      "count": 288,
+      "fps": 23.98,
+      "bytes": 1666894,
+      "mtime_ns": 1796598968000000000
+    },
+    "NWOF4GqpWaw": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/NWOF4GqpWaw.mp4",
+      "count": 390,
+      "fps": 29.97,
+      "bytes": 733182,
+      "mtime_ns": 1796598974000000000
+    },
+    "TARe4G-SXfk": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/TARe4G-SXfk.mp4",
+      "count": 335,
+      "fps": 23.98,
+      "bytes": 1696663,
+      "mtime_ns": 1796599004000000000
+    },
+    "3Qv2K_0GEE0": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/3Qv2K_0GEE0.mp4",
+      "count": 240,
+      "fps": 30.0,
+      "bytes": 1145108,
+      "mtime_ns": 1796598865000000000
+    },
+    "dxjKdnJFmLs": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/dxjKdnJFmLs.mp4",
+      "count": 330,
+      "fps": 29.97,
+      "bytes": 2859598,
+      "mtime_ns": 1796599055000000000
+    },
+    "bH1Q9AM5vik": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/bH1Q9AM5vik.mp4",
+      "count": 275,
+      "fps": 25.0,
+      "bytes": 1625518,
+      "mtime_ns": 1796599048000000000
+    },
+    "1IpgyV9u5nE": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/1IpgyV9u5nE.mp4",
+      "count": 241,
+      "fps": 29.97,
+      "bytes": 1468484,
+      "mtime_ns": 1796598860000000000
+    },
+    "V0h7rJShw0g": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/V0h7rJShw0g.mp4",
+      "count": 390,
+      "fps": 29.97,
+      "bytes": 3121424,
+      "mtime_ns": 1796599009000000000
+    },
+    "GKgl3aJr5Xw": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/GKgl3aJr5Xw.mp4",
+      "count": 390,
+      "fps": 30.0,
+      "bytes": 1055028,
+      "mtime_ns": 1796598948000000000
+    },
+    "il_wMYlDQ6I": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/il_wMYlDQ6I.mp4",
+      "count": 360,
+      "fps": 30.0,
+      "bytes": 2349718,
+      "mtime_ns": 1796599074000000000
+    },
+    "3ZRVpYPFOl0": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/3ZRVpYPFOl0.mp4",
+      "count": 312,
+      "fps": 24.0,
+      "bytes": 350301,
+      "mtime_ns": 1796598866000000000
+    },
+    "OLO19ZtdRwQ": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/OLO19ZtdRwQ.mp4",
+      "count": 270,
+      "fps": 29.97,
+      "bytes": 2529678,
+      "mtime_ns": 1796598978000000000
+    },
+    "gJuOMPiixUA": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/gJuOMPiixUA.mp4",
+      "count": 193,
+      "fps": 23.98,
+      "bytes": 636495,
+      "mtime_ns": 1796599063000000000
+    },
+    "bDpgz_2Piqg": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/bDpgz_2Piqg.mp4",
+      "count": 325,
+      "fps": 25.0,
+      "bytes": 2335966,
+      "mtime_ns": 1796599046000000000
+    },
+    "e_nAKiSutiA": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/e_nAKiSutiA.mp4",
+      "count": 335,
+      "fps": 23.98,
+      "bytes": 791850,
+      "mtime_ns": 1796599058000000000
+    },
+    "H_b5d-rLXJU": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/H_b5d-rLXJU.mp4",
+      "count": 300,
+      "fps": 29.97,
+      "bytes": 1320316,
+      "mtime_ns": 1796598953000000000
+    },
+    "anQ5KFW8Gn4": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/anQ5KFW8Gn4.mp4",
+      "count": 288,
+      "fps": 23.98,
+      "bytes": 1820529,
+      "mtime_ns": 1796599043000000000
+    },
+    "Vn-z0qXp9bQ": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/Vn-z0qXp9bQ.mp4",
+      "count": 240,
+      "fps": 23.98,
+      "bytes": 535433,
+      "mtime_ns": 1796599012000000000
+    },
+    "rVGE6xhfVJE": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/rVGE6xhfVJE.mp4",
+      "count": 330,
+      "fps": 30.0,
+      "bytes": 2631773,
+      "mtime_ns": 1796599110000000000
+    },
+    "ZL07dkaoHOg": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/ZL07dkaoHOg.mp4",
+      "count": 312,
+      "fps": 24.0,
+      "bytes": 1972248,
+      "mtime_ns": 1796599030000000000
+    },
+    "g_kziK-UOSU": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/g_kziK-UOSU.mp4",
+      "count": 301,
+      "fps": 29.97,
+      "bytes": 1260252,
+      "mtime_ns": 1796599063000000000
+    },
+    "K24dFfIM0gI": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/K24dFfIM0gI.mp4",
+      "count": 250,
+      "fps": 25.0,
+      "bytes": 694830,
+      "mtime_ns": 1796598964000000000
+    },
+    "qksR2Zvd-FM": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/qksR2Zvd-FM.mp4",
+      "count": 22016,
+      "fps": 24.0,
+      "bytes": 26639477,
+      "mtime_ns": 1796599110000000000
+    },
+    "VFXJnbnN5ro": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/VFXJnbnN5ro.mp4",
+      "count": 36394,
+      "fps": 29.97002997002997,
+      "bytes": 82104496,
+      "mtime_ns": 1796599015000000000
+    },
+    "LlqsCCa6y58": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/LlqsCCa6y58.mp4",
+      "count": 43402,
+      "fps": 23.976023976023978,
+      "bytes": 229884507,
+      "mtime_ns": 1796598986000000000
+    },
+    "i327DBSS_iE": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/i327DBSS_iE.mp4",
+      "count": 27150,
+      "fps": 30.0,
+      "bytes": 51197425,
+      "mtime_ns": 1796599072000000000
+    },
+    "P9hDA0u6FO0": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/P9hDA0u6FO0.mp4",
+      "count": 49897,
+      "fps": 25.0,
+      "bytes": 105063710,
+      "mtime_ns": 1796598996000000000
+    },
+    "er1oRjH2iu8": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/er1oRjH2iu8.mp4",
+      "count": 37662,
+      "fps": 30.0,
+      "bytes": 110290669,
+      "mtime_ns": 1796599068000000000
+    },
+    "TMe7oXMJoSM": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/TMe7oXMJoSM.mp4",
+      "count": 84069,
+      "fps": 29.97002997002997,
+      "bytes": 238302656,
+      "mtime_ns": 1796599022000000000
+    },
+    "_Y1pW77M3Pg": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/_Y1pW77M3Pg.mp4",
+      "count": 24309,
+      "fps": 23.976023976023978,
+      "bytes": 34546987,
+      "mtime_ns": 1796599042000000000
+    },
+    "nWDNzv1Gk8Q": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/nWDNzv1Gk8Q.mp4",
+      "count": 26487,
+      "fps": 25.0,
+      "bytes": 152098114,
+      "mtime_ns": 1796599101000000000
+    },
+    "J_ZmaKRpyoU": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/J_ZmaKRpyoU.mp4",
+      "count": 29510,
+      "fps": 30.0,
+      "bytes": 42804981,
+      "mtime_ns": 1796598960000000000
+    },
+    "6S_e34j6q9U": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/6S_e34j6q9U.mp4",
+      "count": 29693,
+      "fps": 23.976023976023978,
+      "bytes": 68491995,
+      "mtime_ns": 1796598895000000000
+    },
+    "WaiGdRYD36k": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/WaiGdRYD36k.mp4",
+      "count": 29880,
+      "fps": 25.0,
+      "bytes": 36991898,
+      "mtime_ns": 1796599021000000000
+    },
+    "oI975O1BUu0": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/oI975O1BUu0.mp4",
+      "count": 33209,
+      "fps": 23.976023976023978,
+      "bytes": 72973412,
+      "mtime_ns": 1796599102000000000
+    },
+    "GFg98TDqCpw": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/GFg98TDqCpw.mp4",
+      "count": 32637,
+      "fps": 29.97002997002997,
+      "bytes": 21962683,
+      "mtime_ns": 1796598945000000000
+    },
+    "YebUIUOCo94": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/YebUIUOCo94.mp4",
+      "count": 64018,
+      "fps": 25.0,
+      "bytes": 127415702,
+      "mtime_ns": 1796599037000000000
+    },
+    "xiK00WS0lkE": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/xiK00WS0lkE.mp4",
+      "count": 57791,
+      "fps": 25.0,
+      "bytes": 246498920,
+      "mtime_ns": 1796599152000000000
+    },
+    "mfS6gyP0mwo": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/mfS6gyP0mwo.mp4",
+      "count": 33388,
+      "fps": 29.97,
+      "bytes": 22572595,
+      "mtime_ns": 1796599090000000000
+    },
+    "zVudr8cxHRE": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/zVudr8cxHRE.mp4",
+      "count": 29642,
+      "fps": 23.976023976023978,
+      "bytes": 142257724,
+      "mtime_ns": 1796599152000000000
+    },
+    "LVFvRNRTEd4": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/LVFvRNRTEd4.mp4",
+      "count": 28322,
+      "fps": 23.976023976023978,
+      "bytes": 61845969,
+      "mtime_ns": 1796598971000000000
+    },
+    "OAHsR02dUc0": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/OAHsR02dUc0.mp4",
+      "count": 87128,
+      "fps": 25.0,
+      "bytes": 44555454,
+      "mtime_ns": 1796598983000000000
+    },
+    "bwDfdTh0VYs": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/bwDfdTh0VYs.mp4",
+      "count": 51960,
+      "fps": 30.0,
+      "bytes": 18799118,
+      "mtime_ns": 1796599050000000000
+    },
+    "-0aM99dMu_4": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/-0aM99dMu_4.mp4",
+      "count": 32527,
+      "fps": 24.0,
+      "bytes": 77279438,
+      "mtime_ns": 1796598855000000000
+    },
+    "wFrztzzohJ8": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/wFrztzzohJ8.mp4",
+      "count": 31815,
+      "fps": 29.97002997002997,
+      "bytes": 54367234,
+      "mtime_ns": 1796599124000000000
+    },
+    "bAGhXcYc0o4": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/bAGhXcYc0o4.mp4",
+      "count": 27620,
+      "fps": 23.976023976023978,
+      "bytes": 52625602,
+      "mtime_ns": 1796599048000000000
+    },
+    "mq6L8CnNJXc": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/mq6L8CnNJXc.mp4",
+      "count": 28406,
+      "fps": 23.976023976023978,
+      "bytes": 65138646,
+      "mtime_ns": 1796599096000000000
+    },
+    "ZRMbh0wSly0": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/ZRMbh0wSly0.mp4",
+      "count": 28231,
+      "fps": 23.976023976023978,
+      "bytes": 56954760,
+      "mtime_ns": 1796599037000000000
+    },
+    "F2OhCCEIOcU": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/F2OhCCEIOcU.mp4",
+      "count": 27797,
+      "fps": 23.976023976023978,
+      "bytes": 142865555,
+      "mtime_ns": 1796598946000000000
+    },
+    "1D9TgBrW6Sw": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/1D9TgBrW6Sw.mp4",
+      "count": 36429,
+      "fps": 24.0,
+      "bytes": 152885249,
+      "mtime_ns": 1796598865000000000
+    },
+    "IGmuaY1jB1w": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/IGmuaY1jB1w.mp4",
+      "count": 44437,
+      "fps": 25.0,
+      "bytes": 17269443,
+      "mtime_ns": 1796598956000000000
+    },
+    "DVsw1brd_Yc": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/DVsw1brd_Yc.mp4",
+      "count": 32122,
+      "fps": 29.97002997002997,
+      "bytes": 62332246,
+      "mtime_ns": 1796598934000000000
+    },
+    "JLBsG65WoVU": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/JLBsG65WoVU.mp4",
+      "count": 30102,
+      "fps": 29.97002997002997,
+      "bytes": 23637457,
+      "mtime_ns": 1796598959000000000
+    },
+    "fWNJmZAWRNg": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/fWNJmZAWRNg.mp4",
+      "count": 21936,
+      "fps": 23.976023976023978,
+      "bytes": 40803901,
+      "mtime_ns": 1796599063000000000
+    },
+    "x4UBaEojM6U": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/x4UBaEojM6U.mp4",
+      "count": 28831,
+      "fps": 30.0,
+      "bytes": 115859951,
+      "mtime_ns": 1796599137000000000
+    },
+    "0oALTLKRWBA": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/0oALTLKRWBA.mp4",
+      "count": 12220,
+      "fps": 30.0,
+      "bytes": 89878104,
+      "mtime_ns": 1796598861000000000
+    },
+    "2Uh_KNmsoqI": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/2Uh_KNmsoqI.mp4",
+      "count": 511,
+      "fps": 29.97,
+      "bytes": 3740062,
+      "mtime_ns": 1796598865000000000
+    },
+    "xSzXFQPldJg": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/xSzXFQPldJg.mp4",
+      "count": 1224,
+      "fps": 24.0,
+      "bytes": 1030657,
+      "mtime_ns": 1796599124000000000
+    },
+    "HPunfsyjETs": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/HPunfsyjETs.mp4",
+      "count": 457,
+      "fps": 23.98,
+      "bytes": 2247108,
+      "mtime_ns": 1796598953000000000
+    },
+    "GdZYLAI0vpc": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/GdZYLAI0vpc.mp4",
+      "count": 720,
+      "fps": 30.0,
+      "bytes": 8626572,
+      "mtime_ns": 1796598951000000000
+    },
+    "mHccnoh9f5w": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/mHccnoh9f5w.mp4",
+      "count": 241,
+      "fps": 29.97,
+      "bytes": 411758,
+      "mtime_ns": 1796599085000000000
+    },
+    "Q4GK4asczVA": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/Q4GK4asczVA.mp4",
+      "count": 330,
+      "fps": 29.97,
+      "bytes": 2699595,
+      "mtime_ns": 1796598997000000000
+    },
+    "yz3lOAe32Tw": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/yz3lOAe32Tw.mp4",
+      "count": 26755,
+      "fps": 23.976023976023978,
+      "bytes": 47372086,
+      "mtime_ns": 1796599135000000000
+    },
+    "O471uwTNx6k": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/O471uwTNx6k.mp4",
+      "count": 28791,
+      "fps": 30.0,
+      "bytes": 87522732,
+      "mtime_ns": 1796598986000000000
+    },
+    "e6HwinLBK_Y": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/e6HwinLBK_Y.mp4",
+      "count": 15347,
+      "fps": 29.97002997002997,
+      "bytes": 22359849,
+      "mtime_ns": 1796599059000000000
+    },
+    "@healthfood-6874943613630041350": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/6874943613630041350.mp4",
+      "count": 835,
+      "fps": 30.0,
+      "bytes": 4737269,
+      "mtime_ns": 1796598871000000000
+    },
+    "@healthfood-7135100078221430058": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/7135100078221430058.mp4",
+      "count": 511,
+      "fps": 29.97,
+      "bytes": 2787330,
+      "mtime_ns": 1796598898000000000
+    },
+    "@tiffycooks-7201571680890670342": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/7201571680890670342.mp4",
+      "count": 1456,
+      "fps": 30.0,
+      "bytes": 8490907,
+      "mtime_ns": 1796598900000000000
+    },
+    "@tiffycooks-7171182579058511110": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/7171182579058511110.mp4",
+      "count": 1637,
+      "fps": 60.0,
+      "bytes": 6196127,
+      "mtime_ns": 1796598900000000000
+    },
+    "@thatrecipe.us-7266555380925287723": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/7266555380925287723.mp4",
+      "count": 3600,
+      "fps": 60.0,
+      "bytes": 14771738,
+      "mtime_ns": 1796598904000000000
+    },
+    "@tiffycooks-7080578381569445125": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/7080578381569445125.mp4",
+      "count": 829,
+      "fps": 30.0,
+      "bytes": 4345786,
+      "mtime_ns": 1796598893000000000
+    },
+    "@thatrecipe.us-7301855783438896427": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/7301855783438896427.mp4",
+      "count": 1804,
+      "fps": 30.0,
+      "bytes": 8884658,
+      "mtime_ns": 1796598910000000000
+    },
+    "@tiffycooks-7062861483687873798": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/7062861483687873798.mp4",
+      "count": 1234,
+      "fps": 30.0,
+      "bytes": 4300234,
+      "mtime_ns": 1796598891000000000
+    },
+    "@healthfood-6862748507976011013": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/6862748507976011013.mp4",
+      "count": 685,
+      "fps": 30.0,
+      "bytes": 3657080,
+      "mtime_ns": 1796598871000000000
+    },
+    "@healthfood-6948509102305791238": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/6948509102305791238.mp4",
+      "count": 1420,
+      "fps": 30.0,
+      "bytes": 6768291,
+      "mtime_ns": 1796598874000000000
+    },
+    "@healthfood-7125042270381853995": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/7125042270381853995.mp4",
+      "count": 818,
+      "fps": 50.23541453428864,
+      "bytes": 2997200,
+      "mtime_ns": 1796598897000000000
+    },
+    "@thatrecipe.us-7245035133688892714": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/7245035133688892714.mp4",
+      "count": 3656,
+      "fps": 60.0,
+      "bytes": 16242418,
+      "mtime_ns": 1796598901000000000
+    },
+    "@tiffycooks-6940704678569053446": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/6940704678569053446.mp4",
+      "count": 896,
+      "fps": 30.0,
+      "bytes": 6906106,
+      "mtime_ns": 1796598872000000000
+    },
+    "@thatrecipe.us-7309241426028596523": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/7309241426028596523.mp4",
+      "count": 1799,
+      "fps": 29.97,
+      "bytes": 7868193,
+      "mtime_ns": 1796598911000000000
+    },
+    "@placesunleashed-7324761016909188358": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/7324761016909188358.mp4",
+      "count": 597,
+      "fps": 29.312602291325696,
+      "bytes": 5375336,
+      "mtime_ns": 1796598914000000000
+    },
+    "@placesunleashed-7289528053112343814": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/7289528053112343814.mp4",
+      "count": 731,
+      "fps": 30.0,
+      "bytes": 1837498,
+      "mtime_ns": 1796598907000000000
+    },
+    "@placesunleashed-7298820532466683142": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/7298820532466683142.mp4",
+      "count": 481,
+      "fps": 30.0,
+      "bytes": 2251133,
+      "mtime_ns": 1796598908000000000
+    },
+    "@placesunleashed-7324498849857326341": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/7324498849857326341.mp4",
+      "count": 486,
+      "fps": 29.07269461077844,
+      "bytes": 4461524,
+      "mtime_ns": 1796598914000000000
+    },
+    "@placesunleashed-7308098412078025989": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/7308098412078025989.mp4",
+      "count": 719,
+      "fps": 30.0,
+      "bytes": 8202179,
+      "mtime_ns": 1796598911000000000
+    },
+    "@luxtravelbe-7286546546932370721": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/7286546546932370721.mp4",
+      "count": 811,
+      "fps": 30.0,
+      "bytes": 4480363,
+      "mtime_ns": 1796598907000000000
+    },
+    "@luxtravelbe-7273938266183847200": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/7273938266183847200.mp4",
+      "count": 786,
+      "fps": 33.002099370188944,
+      "bytes": 8244049,
+      "mtime_ns": 1796598904000000000
+    },
+    "@placesunleashed-7285075986662624518": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/7285075986662624518.mp4",
+      "count": 922,
+      "fps": 30.0,
+      "bytes": 7059231,
+      "mtime_ns": 1796598908000000000
+    },
+    "@placesunleashed-7283971258755140869": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/7283971258755140869.mp4",
+      "count": 584,
+      "fps": 30.20689655172414,
+      "bytes": 5768235,
+      "mtime_ns": 1796598905000000000
+    },
+    "@placesunleashed-7302913253959617797": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/7302913253959617797.mp4",
+      "count": 493,
+      "fps": 28.94324853228963,
+      "bytes": 3186396,
+      "mtime_ns": 1796598910000000000
+    },
+    "@placesunleashed-7321079612488862981": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/7321079612488862981.mp4",
+      "count": 590,
+      "fps": 29.40199335548173,
+      "bytes": 1982071,
+      "mtime_ns": 1796598914000000000
+    },
+    "@placesunleashed-7319588197858610438": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/7319588197858610438.mp4",
+      "count": 499,
+      "fps": 29.124513618677042,
+      "bytes": 1726831,
+      "mtime_ns": 1796598912000000000
+    },
+    "@placesunleashed-7337436458078260485": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/7337436458078260485.mp4",
+      "count": 483,
+      "fps": 28.579881656804734,
+      "bytes": 4392637,
+      "mtime_ns": 1796598915000000000
+    },
+    "by3NxI0dA6w": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/by3NxI0dA6w.mp4",
+      "count": 4803,
+      "fps": 23.976023976023978,
+      "bytes": 15592256,
+      "mtime_ns": 1796599052000000000
+    },
+    "mFcEWmtn3ag": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/mFcEWmtn3ag.mp4",
+      "count": 15682,
+      "fps": 29.97002997002997,
+      "bytes": 43990655,
+      "mtime_ns": 1796599088000000000
+    },
+    "Pm93D8CVlY8": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/Pm93D8CVlY8.mp4",
+      "count": 6100,
+      "fps": 25.0,
+      "bytes": 27210595,
+      "mtime_ns": 1796598995000000000
+    },
+    "brZugTJ0odg": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/brZugTJ0odg.mp4",
+      "count": 6237,
+      "fps": 23.976023976023978,
+      "bytes": 9104327,
+      "mtime_ns": 1796599050000000000
+    },
+    "kN88RP3XWUU": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/kN88RP3XWUU.mp4",
+      "count": 9388,
+      "fps": 29.97002997002997,
+      "bytes": 27511134,
+      "mtime_ns": 1796599079000000000
+    },
+    "to7vCdkLi4s": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/to7vCdkLi4s.mp4",
+      "count": 40021,
+      "fps": 30.0,
+      "bytes": 146627507,
+      "mtime_ns": 1796599122000000000
+    },
+    "GGwHSz9towk": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/GGwHSz9towk.mp4",
+      "count": 5787,
+      "fps": 29.97002997002997,
+      "bytes": 23195801,
+      "mtime_ns": 1796598947000000000
+    },
+    "_EUDpS9UF9o": {
+      "path": "/root/autodl-tmp/Sparse-3DGS-heritage-VQA/VLM/datasets/LongVideoBench/videos/_EUDpS9UF9o.mp4",
+      "count": 270,
+      "fps": 30.0,
+      "bytes": 3940548,
+      "mtime_ns": 1796599040000000000
+    }
+  },
+  "weights": {
+    "model-00001-of-00002.safetensors": [
+      4967403560,
+      1790995391468161570
+    ],
+    "model-00002-of-00002.safetensors": [
+      4516272328,
+      1790650478888965243
+    ],
+    "streammind_gate.safetensors": [
+      1073494728,
+      1790650859631306722
+    ]
+  },
+  "runtime": {
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 4090 D"
+  }
+}

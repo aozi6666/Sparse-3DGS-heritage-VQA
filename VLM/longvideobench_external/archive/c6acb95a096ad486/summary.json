@@ -1,0 +1,47 @@
+{
+  "codec": {
+    "n": 349,
+    "correct": 241,
+    "accuracy_pct": 69.05444126074498,
+    "against": "codec",
+    "gains": 0,
+    "losses": 0,
+    "unparsed": 0
+  },
+  "fusion": {
+    "n": 349,
+    "correct": 253,
+    "accuracy_pct": 72.49283667621776,
+    "against": "codec",
+    "gains": 23,
+    "losses": 11,
+    "unparsed": 0
+  },
+  "direct_ocr": {
+    "n": 349,
+    "correct": 253,
+    "accuracy_pct": 72.49283667621776,
+    "against": "fusion",
+    "gains": 4,
+    "losses": 4,
+    "unparsed": 0
+  },
+  "agreement": {
+    "n": 349,
+    "correct": 255,
+    "accuracy_pct": 73.06590257879657,
+    "against": "fusion",
+    "gains": 2,
+    "losses": 0,
+    "unparsed": 0
+  },
+  "adopt": {
+    "n": 349,
+    "correct": 253,
+    "accuracy_pct": 72.49283667621776,
+    "against": "fusion",
+    "gains": 0,
+    "losses": 0,
+    "unparsed": 0
+  }
+}

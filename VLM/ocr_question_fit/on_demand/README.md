@@ -8,6 +8,6 @@ python audit.py 用冻结前的四路预测逐题验证。2700/2700 个最终选
 激活 vlmeval_env，在此目录执行 bash run.sh check 或 bash run.sh qa。qa 在既有分层计时样本的 36 个视频、108 题上实时运行。先预热，再逐视频创建新 Codec 临时目录和空 OCR 内存缓存，三道题共享视频预处理与已识别原帧。计时覆盖 Codec、布局和渲染、OCR（包含命中缓存、选块，额外细分解码＋识别）、视觉基线、额外视觉问答、按需文本问答和总耗时。不含预计算 BLIP 分数、模型加载、预热、SQLite 落盘与结果比对。输出中 shared_visual_path_s_per_q 由实测共用阶段加总，非单独冷启动计时。frame_read_ocr_s 为 OCR 大项的子项，不要重复相加。按视频提交 SQLite，重启后续跑。检查实时结果的视觉 token、prompt hash、证据文本、布局和冻结参考的一致性；模型预测有差异时保留记录。新结果位于 results/配置指纹/summary.json 和 timing.sqlite。
 
 ## 跨视频验证
-audit/external_cohort.json 预先锁定 LongVideoBench val 四选一且未与 VideoMME 共享视频 ID 的全部 349 题、245 个视频。服务器有 AKS 的标注与分数；当前核对的文件中缺这些视频。需要上游原视频，并检查视频版本、时长、AKS 帧号和输入协议后才可作为外部验证。当前 2700 题为回顾性结果。跨库评估需注明只覆盖上述四选一子集。
+audit/external_cohort.json 预先锁定 LongVideoBench val 四选一且未与 VideoMME 共享视频 ID 的全部 349 题、245 个视频。视频、AKS 帧号及输入协议已核对，349 题已完成。[外部验证结果](../../longvideobench_external/archive/c6acb95a096ad486/)当前 2700 题为回顾性结果。跨库评估需注明只覆盖上述四选一子集。
 
 36 视频计时样本在历史记录中只有一道视觉答案分歧，难以单独估计文本核验时延。run.sh qa 自动追加 text_bench.py。该配对微基准覆盖全部 686 道非空证据题，两种方式固定同一历史视觉预测。逐题交错先后顺序，实测始终调用两个文本分支和按需短路的时间。逐题 SQLite 断点与汇总另存 text_results/配置指纹。总墙钟和准确率以端到端样本为准，微基准单独列报。

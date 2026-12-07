@@ -1,0 +1,46 @@
+{
+  "contrasts": {
+    "fusion_vs_codec": {
+      "delta_pp": 3.438395415472779,
+      "gains": 23,
+      "losses": 11,
+      "video_bootstrap_95_pp": [
+        0.0,
+        6.99735959073656
+      ]
+    },
+    "adopt_vs_fusion": {
+      "delta_pp": 0.0,
+      "gains": 0,
+      "losses": 0,
+      "video_bootstrap_95_pp": [
+        0.0,
+        0.0
+      ]
+    },
+    "adopt_vs_codec": {
+      "delta_pp": 3.438395415472779,
+      "gains": 23,
+      "losses": 11,
+      "video_bootstrap_95_pp": [
+        0.0,
+        6.99735959073656
+      ]
+    },
+    "adopt_vs_direct_ocr": {
+      "delta_pp": 0.0,
+      "gains": 4,
+      "losses": 4,
+      "video_bootstrap_95_pp": [
+        -1.739256825075834,
+        1.7911788363571346
+      ]
+    }
+  },
+  "decision_paths": {
+    "visual_agree_or_invalid": 73,
+    "empty": 266,
+    "text_disagrees": 7,
+    "no_text_change": 3
+  }
+}
